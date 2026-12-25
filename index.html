@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>try{var t=localStorage.getItem("splash:theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YearYield: what a year's work will bring in</title>
+<meta name="description" content="What a year's work will bring in, with a calculator for each way of earning. Farming is open.">
+<link rel="canonical" href="https://yearyield.dev/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="YearYield"><meta property="og:title" content="YearYield: what a year's work will bring in"><meta property="og:description" content="What a year's work will bring in, with a calculator for each way of earning. Farming is open."><meta property="og:url" content="https://yearyield.dev/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://yearyield.dev/yearyield.dev-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="YearYield: what a year's work will bring in, with a calculator for each way of earning. (yearyield.dev)"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="YearYield: what a year's work will bring in"><meta name="twitter:description" content="What a year's work will bring in, with a calculator for each way of earning. Farming is open."><meta name="twitter:image" content="https://yearyield.dev/yearyield.dev-og.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="alternate" type="text/plain" href="/llms.txt" title="YearYield for language models">
+<meta name="theme-color" content="#f4f3ea">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.magnitude.money/#organization", "name": "Magnitude Inc.", "url": "https://www.magnitude.money/"}, {"@type": "WebSite", "@id": "https://yearyield.dev/#website", "url": "https://yearyield.dev/", "name": "YearYield", "description": "What a year's work will bring in, with a calculator for each way of earning. Farming is open.", "inLanguage": "en", "publisher": {"@id": "https://www.magnitude.money/#organization"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f3ea;--fg:#1b1f1d;--muted:#5f665f;--rule:#dddbcc;--surface:#fbfaf4;--pill:#e9e8da;--accent:#46682f;--code:#1b1f1d;--code-fg:#e9e9e2;--code-muted:#a2a597;
+--display:"Newsreader",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141512;--fg:#e9e9e2;--muted:#a2a597;--rule:#393b32;--surface:#1b1c18;--pill:#2a2b24;--accent:#a3c77a;--code:#0e0f0c;--code-fg:#e9e9e2;--code-muted:#a2a597;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141512;--fg:#e9e9e2;--muted:#a2a597;--rule:#393b32;--surface:#1b1c18;--pill:#2a2b24;--accent:#a3c77a;--code:#0e0f0c;--code-fg:#e9e9e2;--code-muted:#a2a597;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+min-height:100svh;display:flex;flex-direction:column;padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px));
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--rule)}
+a:hover{text-decoration-color:currentColor}
+.top,.foot,main{width:100%;max-width:40rem;margin-inline:auto}
+.top{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:15px;color:var(--muted)}
+.ls{all:unset;margin-left:auto;display:grid;place-items:center;width:32px;height:32px;border-radius:6px;color:var(--muted);cursor:pointer;transition:color 150ms ease}
+.ls:hover{color:var(--fg)}
+.ls:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ls svg{width:20px;height:20px}
+.top a{text-decoration:none}
+@media (max-width:340px){.top{gap:4px}}
+.bm{position:relative;display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:6px;background:var(--pill);color:var(--muted);transition:background-color 150ms ease}
+.bm:hover{background:var(--rule)}
+.bm svg{width:16px;height:16px}
+@media (hover:hover){.bm[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:0;z-index:20;padding:4px 12px;border-radius:8px;background:var(--fg);color:var(--bg);font-family:var(--body);font-size:15px;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity 120ms ease,transform 120ms ease}
+.bm[data-tip]:hover::after{opacity:1;transform:none;transition-delay:300ms}}
+@media (hover:hover) and (prefers-reduced-motion:reduce){.bm[data-tip]::after,.bm[data-tip]:hover::after{transform:none;transition:opacity 120ms ease}}
+.made{display:inline-flex;align-items:center;gap:8px}
+.made svg{width:21px;height:12px;flex:none}
+.route .preview{margin-left:auto;white-space:nowrap}
+main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:24px;padding-block:max(64px,14vh) 64px}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.mark{color:var(--fg)}
+.pill{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:var(--pill);color:var(--fg);border-radius:999px;padding:4px 12px;margin:0}
+.pills{display:flex;align-items:center;gap:8px;margin:0}
+.ver{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:border-color 150ms ease,color 150ms ease}
+.ver:hover,.ver:focus-visible{color:var(--fg);border-bottom-color:currentColor}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,8vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.tag{font-family:var(--display);font-style:italic;font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin:0;text-wrap:balance}
+.line{font-size:clamp(18px,2.6vw,20px);line-height:1.5;margin:0;max-width:34rem;text-wrap:pretty}
+.tech{font-size:15px;line-height:1.6;color:var(--muted);margin:16px 0 0;max-width:34rem;text-wrap:pretty}
+.note{color:var(--muted);margin:0}
+.route{font-family:var(--mono);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+.route b{font-weight:500;font-size:12px;letter-spacing:.08em;background:var(--accent);color:var(--bg);border-radius:4px;padding:2px 8px}
+.code{background:var(--code);color:var(--code-fg);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:13px;line-height:1.6}
+.code div{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid #2c2e27;color:var(--code-muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.code pre{margin:0;padding:16px;overflow-x:auto}
+.code pre+div{border-top:1px solid #2c2e27}
+.code button{font:inherit;color:var(--code-muted);background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
+.code button:hover{color:var(--code-fg)}
+.pagetabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin-top:40px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.pagetabs::-webkit-scrollbar{display:none}
+.pagetabs button{all:unset;cursor:pointer;flex:none;padding:12px 0 10px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 150ms ease,border-color 150ms ease}
+.pagetabs button:hover,.pagetabs button:focus-visible{color:var(--fg)}
+.pagetabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.pagepanel>.sec:first-child{padding-top:24px}
+.pagepanel>.sec{scroll-margin-top:32px}.pagepanel>.sec:first-child{scroll-margin-top:48px}
+.faq{margin-top:64px;padding-top:48px;border-top:1px solid var(--fg)}
+.sec.faq h2{font-family:var(--display);font-size:28px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:400}
+.pagepanel:focus{outline:none}
+.ideas{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ideas li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ideas .votes{font-family:var(--mono);font-size:13px;min-width:2.5em;color:var(--muted)}
+.sec .ideasacts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.ideas li.empty{display:block}
+.codetabs{display:flex;flex-wrap:wrap-reverse;align-items:center;gap:0 16px;border-bottom:1px solid var(--rule);margin:0 0 -4px}
+.codetabs [role=tablist]{display:flex;gap:24px}
+.codetabs button{all:unset;cursor:pointer;padding:12px 0 10px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 150ms ease,border-color 150ms ease}
+.codetabs button:hover,.codetabs button:focus-visible{color:var(--fg)}
+.codetabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.codetabs .preview{margin-left:auto;white-space:nowrap}
+.code.long pre{max-height:420px;overflow:auto}
+.faq h2{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.faq .qs{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule);padding-block:16px}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-family:var(--mono)}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:none}
+.faq p,.faq details p{margin:12px 0 0;color:var(--muted);max-width:34rem}
+.faq ul{margin:8px 0 0;padding-left:20px;color:var(--muted);max-width:34rem}
+.faq li{margin-top:4px}
+.faq .groups{margin:16px 0 0;max-width:36rem}
+.faq .groups .g{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px 16px;padding-block:12px;border-top:1px solid var(--rule)}
+.faq .groups .g:first-child{border-top:0;padding-top:0}
+.faq .groups dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:6px}
+.faq .groups dt small{display:block;margin-top:2px;font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;line-height:1.4}
+.faq .groups dd{margin:0;display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:6px}
+.faq .groups dd span,.faq .groups dd a.o{font-size:14px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--pill);color:var(--fg);text-decoration:none}
+.faq .groups .lead dt{color:var(--accent)}
+.faq .groups dd .o{display:inline-flex;align-items:center;gap:4px}
+.faq .groups dd .o svg{width:12px;height:12px;flex:none;color:var(--accent)}
+.faq .groups dd .o svg.pop{display:none}
+.faq .groups dd a.o:hover svg.brand,.faq .groups dd a.o:focus-visible svg.brand{display:none}
+.faq .groups dd a.o:hover svg.pop,.faq .groups dd a.o:focus-visible svg.pop{display:block}
+.faq .groups dd a.o:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.faq .groups dd a.o:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.faq .split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-bottom:1px solid var(--rule)}
+.faq .split .tab{all:unset;cursor:pointer;padding:12px 0 10px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 150ms ease,border-color 150ms ease}
+.faq .split .tab .n{font-weight:400;color:var(--muted);margin-left:4px}
+.faq .split .tab:hover{color:var(--fg)}
+.faq .split .tab[aria-expanded="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.faq .split .tab:focus{outline:none}
+.faq .split .tab:focus-visible{color:var(--fg)}
+.faq .groups.rows{border-bottom:1px solid var(--rule)}
+.faq details[open]:has(.viewall){border-bottom:0}
+.faq .viewall{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:right;padding:12px 0 0;margin-top:0;font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.faq .viewall:hover,.faq .viewall:focus-visible{color:var(--fg)}
+.faq .split .tab:nth-child(2){text-align:center}
+.faq .split .tab:nth-child(3){text-align:right}
+@media (max-width:480px){.faq .split .tab{font-size:14px}}
+.faq .caps{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.faq .caps[hidden]{display:none}
+.faq .caps>span:not(.o){font-size:14px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--pill);color:var(--fg)}
+.faq .caps .o{font-size:14px;line-height:1;padding:6px 10px;border-radius:999px;color:var(--fg);display:inline-flex;align-items:center;gap:4px}
+.faq .caps:not(.ints) .o svg{display:none}
+.faq .caps.ints .o svg{width:12px;height:12px;flex:none;color:var(--accent)}
+.faq .caps.ints .o svg.pop{display:none}
+.faq .caps.ints a.o{text-decoration:none}
+.faq .caps.ints a.o:hover svg.brand,.faq .caps.ints a.o:focus-visible svg.brand{display:none}
+.faq .caps.ints a.o:hover svg.pop,.faq .caps.ints a.o:focus-visible svg.pop{display:block}
+.faq .groups.rows,.faq .groups.full,.faq .caps{max-width:none}
+#faq-mods[hidden],#faq-caps[hidden],#faq-ints[hidden]{display:none}
+.faq .groups.rows .g.lead dt{color:var(--accent)}
+.faq .groups.full .g:first-child{padding-top:12px}
+.faq .groups .lead .o svg{display:none}
+.faq .groups dd .pair{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:12px;padding:0;background:none;border-radius:0}
+.faq .groups dd .pair:last-child{margin-right:0}
+.faq .groups.rows .g{align-items:start}
+.faq .groups.rows dt{padding-top:0;line-height:26px}
+.faq .groups.rows dd{min-height:26px}
+.faq .groups.rows .g{cursor:default}
+.faq .groups.rows .g dd{display:none}
+.faq .groups.rows .g:hover dd,.faq .groups.rows .g:focus-within dd,.faq .groups.rows .g.open dd{display:flex}
+.faq .groups.rows .g:hover dt,.faq .groups.rows .g.open dt{color:var(--fg)}
+.faq .groups.rows:hover .g.open:not(:hover) dd{display:none}
+.faq .groups.rows:hover .g.open:not(:hover) dt{color:var(--muted)}
+.faq .groups.rows.all .g dd,.faq .groups.rows.all:hover .g.open:not(:hover) dd{display:flex}
+.faq .caps .o,.faq .groups .lead dd span,.faq .groups dd .o{background:transparent;box-shadow:inset 0 0 0 1px var(--accent)}
+@media (max-width:480px){.faq .groups .g{grid-template-columns:minmax(0,1fr)}.faq .groups dt{padding-top:0}}
+.list h2{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.list ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.list li{border-bottom:1px solid var(--rule);padding:12px 0}
+.list .row{display:flex;gap:4px;align-items:center}
+.list .row .d{margin-left:auto;padding-left:16px}
+.list a{text-decoration:none}
+.list a.n:hover{text-decoration:underline;text-underline-offset:3px}
+.list .n{font-family:var(--display);font-size:20px}
+.list .d{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.info{all:unset;display:flex;padding:4px;border-radius:999px;color:var(--muted);cursor:pointer;transition:color 150ms ease}
+.info svg{width:16px;height:16px}
+.info:hover,.info[aria-expanded="true"]{color:var(--fg)}
+.info[aria-expanded="true"] svg circle{fill:currentColor}
+.info[aria-expanded="true"] svg path{stroke:var(--bg)}
+.info:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.faq .cols{--n:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-top:24px;
+ width:min(calc(var(--n) * 14.5rem),calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%)}
+.faq .c{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);min-width:0}
+.faq .c h3{margin:0;padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.faq .c:has(.acts .more:not([hidden]) + .more:not([hidden])) h3{padding-right:68px}
+.faq .c{container-type:inline-size}
+@container (max-width:200px){.faq .c h3{font-size:10px;letter-spacing:.04em;padding-right:28px}}
+.faq .c .amt{margin:0;max-width:none;font-family:var(--display);font-size:clamp(24px,2.4vw,32px);line-height:1.1;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.faq .c .amt small{font-family:var(--body);font-size:13px;color:var(--muted);margin-left:2px}
+.faq .c .d{margin:0;font-size:14px}
+.faq .c .t{margin:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
+.faq .rec{margin-top:8px}
+.faq .rec .lnk{display:inline-flex;vertical-align:-2px;color:var(--accent)}
+.faq .rec .lnk svg{width:14px;height:14px}
+.faq .rec .lnk svg.pop,.faq .rec .lnk:hover svg.brand{display:none}
+.faq .rec .lnk:hover svg.pop{display:inline}
+.faq .c .go{margin-left:auto;display:flex;align-items:center}
+.faq .c .info:focus-visible,.faq .c .more:focus-visible,.faq .c .act:focus-visible{outline:none}
+.faq .c .who{order:2;flex-basis:100%;margin-top:4px}
+.faq .c .t .info{margin:0 0 0 -4px;flex:none}
+.faq .c .acts{position:absolute;top:8px;right:8px;display:flex}
+.faq .c .more{all:unset;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;font-family:var(--mono);font-size:18px;color:var(--muted);cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.faq .c .more:hover{background:var(--pill);color:var(--fg)}
+.faq .c .more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.faq .c[hidden],.faq .c .more[hidden]{display:none}
+.faq .cols.one-open{align-items:start}
+@media (max-width:900px){.faq .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.faq .cols{grid-template-columns:minmax(0,1fr)}}
+.def{margin:4px 0 0;color:var(--muted);font-size:15px;max-width:34rem}
+.list .child{padding-left:0}
+.list .child .nest{width:16px;height:16px;flex:none;margin-right:4px;color:var(--muted);align-self:center}
+.list .here>.row>.n::after{content:" ·";color:var(--accent)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px}
+.tm{flex:1 1 100%;margin:0;font-size:12px;color:var(--muted)}
+.foot a{text-decoration:none}
+.foot .made a{color:inherit}
+.works{display:inline-flex;align-items:center;gap:8px}
+.lsw{all:unset;position:relative;flex:none;width:32px;height:18px;border-radius:999px;background:var(--rule);cursor:pointer;transition:background-color 150ms ease}
+.lsw span{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform 150ms ease}
+.lsw[aria-checked="true"]{background:var(--accent)}
+.lsw[aria-checked="true"] span{transform:translateX(14px)}
+.lsw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fleetmap{width:100%;max-width:40rem;margin:0 auto 24px;padding:16px;box-sizing:border-box;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.fleetmap[hidden]{display:none}
+.fleetmap-svg{display:block;width:100%;height:auto}
+.fleetmap-svg .e line{stroke:var(--rule);stroke-width:1}
+.fleetmap-svg .n circle{fill:var(--muted)}
+.fleetmap-svg .n circle.named{fill:var(--accent)}
+.fleetmap{position:relative}
+.fleetmap-count{margin:0 0 8px;font-family:var(--mono);font-size:16px;color:var(--muted)}
+.fleetmap-svg .n circle{cursor:pointer;outline:none;stroke:transparent;stroke-width:12px}
+.fleetmap-svg .n circle.on{fill:var(--fg)}
+.fleetmap-svg.iso .e line:not(.near),.fleetmap-svg.iso .n circle:not(.near):not(.on){opacity:.2}
+.fleetmap-svg.iso .e line.near{stroke:var(--muted)}
+.fleetmap-bubble{position:absolute;z-index:1;margin:0;padding:8px 16px;border-radius:12px;background:var(--surface);color:var(--fg);font-size:16px;line-height:1.3;white-space:nowrap;
+ transform:translate(-50%,calc(-100% - 16px));box-shadow:0 4px 16px rgb(0 0 0 / .18);
+ cursor:grab;touch-action:none;user-select:none}
+.fleetmap-bubble:active{cursor:grabbing}
+.fleetmap-bubble::after{content:"";position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:var(--surface);transform:translateX(-50%)}
+.fleetmap-svg .n circle{transition:r 120ms ease}
+.fleetmap-svg .n circle:hover{fill:var(--fg)}
+.fleetmap figcaption{margin-top:8px;font-size:16px;color:var(--muted);text-align:center}
+.fleetmap-more{margin:16px 0 8px;text-align:center}
+.fleetmap-go{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:12px 24px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none}
+.fleetmap-go:hover{background:var(--accent)}
+.fleetmap-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lsw,.lsw span{transition:none}}
+.foot a:hover{color:var(--fg)}
+.mark{all:unset;cursor:pointer;color:var(--fg);display:inline-block;padding:4px 0}
+.mark:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.top .mk{cursor:pointer}
+.mk{position:relative;display:inline-block;line-height:0}
+.mk svg{display:block;overflow:visible}
+.mk-r1,.mk-r2,.mk-hg2{transform-box:view-box;transition:transform 450ms cubic-bezier(.65,0,.35,1),opacity 250ms ease}
+.mk-r2,.mk-hg2{opacity:0;transform:translateX(8px)}
+.mk[data-double-r] .mk-r1{transform:none}
+.mk[data-double-r] .mk-r2{opacity:1;transform:none}
+.mk[data-hg-pair] .mk-r1{transform:none}
+.mk[data-hg-pair] .mk-hg2{opacity:1;transform:none}
+.mk[data-hg-phase="swap"] .mk-r1,.mk[data-hg-phase="swap"] .mk-hg2{transition:none}
+.mk[data-hg-pair][data-hg-phase="swap"] .mk-r1{transform:translateX(27.8px)}
+.mk[data-hg-pair][data-hg-phase="swap"] .mk-hg2,.mk[data-hg-phase="return"] .mk-hg2{transform:translateX(-27.8px)}
+.mk[data-hg-phase="return"] .mk-hg2{transition:opacity 250ms ease}
+.mk-left,.mk-right{transition:d 450ms cubic-bezier(.65,0,.35,1)}
+.mk-slash{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 450ms cubic-bezier(.65,0,.35,1)}
+.mk[data-currency] .mk-slash{transform:none}
+.mk[data-hexagon] .mk-right{transform-box:view-box;transition:transform 450ms cubic-bezier(.65,0,.35,1)}
+.mk[data-currency] .mk-right{transform:translateY(-24px)}
+.mk-diamond{opacity:0}
+.mk[data-fleet] .mk-diamond{opacity:1}
+.mk[data-flip]{--turn:0deg;perspective:12em}
+.mk[data-flip] .mk-face,.mk-back{backface-visibility:hidden;transition:transform 450ms cubic-bezier(.65,0,.35,1)}
+.mk[data-flip] .mk-face{transform:rotateY(var(--turn))}
+.mk-back{position:absolute;inset:0;transform:rotateY(calc(var(--turn) - 180deg))}
+@media (prefers-reduced-motion:reduce){
+.mk *{transition:none!important}
+.mk[data-flip] .mk-face,.mk-back{transform:none}
+.mk-back{opacity:0}
+.mk[data-hourglass] .mk-face{opacity:0}
+.mk[data-hourglass] .mk-back{opacity:1}}
+.url,.list a.d{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:100% 100%;background-size:0% 1px;padding-bottom:1px}
+.url:hover,.url:focus-visible,.list a.d:hover,.list a.d:focus-visible,.top:has(.bm:hover) .url{background-position:0% 100%;background-size:100% 1px}
+.list a.d{background-origin:content-box}
+@media (prefers-reduced-motion:no-preference){.url,.list a.d{transition:background-size 420ms cubic-bezier(.22,1,.36,1)}}
+@media (forced-colors:active){.url:hover,.list a.d:hover{text-decoration:underline}}
+.list .child .def,.list .child .childcode{margin-left:24px}
+.list .child .badge{font-size:11px;padding:2px 8px;margin-left:8px;align-self:center}
+.list .child .childcode{margin-top:8px}
+.list .row .tools{margin-left:auto;display:flex;gap:4px;align-items:center}
+.codebtn{all:unset;display:flex;padding:4px;border-radius:999px;color:var(--muted);cursor:pointer;transition:color 150ms ease}
+.codebtn svg,.info svg{width:16px;height:16px}
+.codebtn:hover,.codebtn[aria-expanded="true"]{color:var(--fg)}
+.codebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list .row .acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;padding-left:16px}
+.act{all:unset;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--fg);background:var(--pill);white-space:nowrap;transition:background-color 150ms ease}
+.heroacts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.act .badge{font-size:11px;line-height:1;padding:2px 8px;margin:0 -6px 0 4px;background:var(--fg);color:var(--bg)}
+.act:hover{background:transparent}
+.act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:480px){.list .row{flex-wrap:wrap}.list .row .acts{margin-left:0;padding-left:0;width:100%;padding-top:8px}}
+dialog.agent{width:min(640px,calc(100vw - 32px));max-height:min(80vh,720px);padding:24px;border:1px solid var(--rule);border-radius:16px;background:var(--bg);color:var(--fg)}
+dialog.agent::backdrop{background:color-mix(in srgb,var(--fg) 35%,transparent)}
+.agent-head{display:flex;align-items:baseline;gap:16px}
+.agent-head h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0;flex:1}
+.agent-close{all:unset;cursor:pointer;font-size:24px;line-height:1;color:var(--muted);padding:0 4px}
+.agent-close:hover{color:var(--fg)}
+dialog.agent p{color:var(--muted);margin:8px 0 16px}
+dialog.agent pre{white-space:pre-wrap;max-height:50vh;overflow:auto}
+dialog.request{width:min(440px,calc(100vw - 32px))}
+dialog.agent .agent-head .eyebrow{flex:1;margin:0}
+dialog.agent h2.contact-t{font-family:var(--display);font-weight:400;font-size:28px;margin:8px 0 0}
+dialog.agent .eyebrow{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+dialog.request .lic{display:flex;align-items:center;justify-content:center;gap:4px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+dialog.request .lic .info svg{width:16px;height:16px}
+dialog.request .lic-def{margin:12px 0 0;padding:12px 16px;border-radius:12px;background:var(--surface);font-size:13px;line-height:1.5;color:var(--muted)}
+dialog.request .lic-def p{margin:0 0 4px;color:var(--fg)}
+dialog.request .lic-def ul{margin:0 0 8px;padding-left:18px}
+dialog.request .lic-def li{margin-top:2px}
+.faq .faq-links{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.faq .faq-links a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.faq .faq-links a:hover{text-decoration-color:var(--fg)}
+.faq .faq-cta{margin:16px 0 4px}
+.faq .faq-cta .cta{all:unset;cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:10px 18px;border-radius:999px;background:var(--fg);color:var(--bg)}
+.faq .faq-cta .cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot .lic-inline{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;vertical-align:baseline}
+.foot .lic-inline .info{align-self:center}
+.foot .info{vertical-align:middle}
+.foot .info svg{width:16px;height:16px}
+.foot .lic-def{flex:1 1 100%;max-width:34rem;margin:0;padding:16px;border-radius:12px;background:var(--surface);font-size:13px;line-height:1.5;color:var(--muted)}
+.foot .lic-def p{margin:0 0 8px;color:var(--fg)}
+.foot .lic-def ul{margin:0 0 8px;padding-left:16px}
+.foot .lic-def li{margin-top:4px}
+.foot .lic-def a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule)}
+.foot .lic-def a:hover{text-decoration-color:currentColor}
+.capture{position:relative}
+.capture input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:12px 52px 12px 20px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--fg)}
+.capture input:focus{outline:none;border-color:var(--fg)}
+.capture button{all:unset;cursor:pointer;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--fg);color:var(--bg)}
+.capture button svg{width:18px;height:18px}
+.capture button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.capture-done{color:var(--fg)!important}
+.preview{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.launch{font-family:var(--mono);font-size:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0}
+.launch b{font-weight:500;color:var(--fg)}
+.launch .tminus{font-variant-numeric:tabular-nums;color:var(--fg)}
+.sec{display:flex;flex-direction:column;gap:16px;padding-top:40px}
+.sec>.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.sec>.bhead h2{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.bhead .run,.bhead select{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.bhead select{background:transparent;border:0;border-bottom:1px solid var(--rule);padding:0 2px 2px;cursor:pointer}
+.sec>h2{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.sec p{margin:0;max-width:34rem;text-wrap:pretty}
+.sec .lead{font-family:var(--display);font-size:clamp(22px,3.2vw,28px);line-height:1.3;max-width:36rem}
+.sec .muted{color:var(--muted)}
+.sec ul.plain{margin:0;padding-left:20px;max-width:34rem;display:flex;flex-direction:column;gap:8px}
+.rules{margin:0;border-top:1px solid var(--rule)}
+.bhead+.rules{border-top:0}
+.rules>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rules dt{font-weight:500}
+.rules dd{margin:0;color:var(--muted)}
+.rules code,.sec p code,.sec li code{font-family:var(--mono);font-size:.88em}
+@media (max-width:560px){.rules>div{grid-template-columns:minmax(0,1fr)}}
+.fields{width:100%;border-collapse:collapse;font-size:14px}
+.fields th,.fields td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--rule)}
+.fields th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fields td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.fields td+td{color:var(--muted)}
+.tw{overflow-x:auto}
+.list .child .badge.st{background:transparent;box-shadow:inset 0 0 0 1px var(--rule);color:var(--muted)}
+.list .child .badge.st.built{box-shadow:inset 0 0 0 1px var(--accent);color:var(--fg)}
+.list .child .badge.st.testing{box-shadow:none;border:1px dotted var(--accent);padding:1px 7px;color:var(--fg)}
+.list .child .badge.st + .badge.st{margin-left:4px}
+.list .ooline{margin:0 0 16px;color:var(--muted);font-size:15px;max-width:34rem}
+.ph{font-family:var(--mono);font-size:.92em;padding:0 4px;border:1px dashed currentColor;border-radius:4px;white-space:nowrap}
+.phnote{font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.02em;color:var(--muted);border:1px dashed var(--rule);border-radius:8px;padding:8px 12px;max-width:none!important}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.counts div{background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:4px}
+.counts b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.counts span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sec.faq{gap:0}
+.sec.faq>h2{border-bottom:0;margin-bottom:0}
+dialog.agent.reader{width:min(44rem,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+.reader .doc{color:var(--fg)}
+.reader .doc h3{font-family:var(--display);font-weight:400;font-size:22px;margin:32px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.reader .doc p,.reader .doc li{color:var(--fg);max-width:none}
+.reader .doc p{margin:8px 0}
+.reader .doc ol,.reader .doc ul{margin:8px 0;padding-left:20px}
+.reader .doc li{margin-top:4px}
+.reader .cmt{all:unset;cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.reader .cmt:hover{color:var(--fg)}
+dialog.fbk label{display:flex;flex-direction:column;gap:8px;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dialog.fbk select,dialog.fbk textarea{font:inherit;font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:var(--fg);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:8px 12px}
+dialog.fbk textarea{min-height:8rem;resize:vertical}
+dialog.fbk .row2{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.act[aria-disabled="true"]{opacity:.45;pointer-events:none}
+a.act{text-decoration:none}
+</style><style>.list .child .go{margin-left:auto}.list .child .go+.tools{margin-left:8px}@media(max-width:640px){.code pre{white-space:pre-wrap}}</style><noscript><style>.list .def{display:block}</style></noscript>
+</head>
+<body>
+<header class="top"><a class="bm" href="https://yearyield.dev" data-tip="Press ⌘D to bookmark" aria-label="Bookmark yearyield.dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></a><a class="url" href="https://yearyield.dev">yearyield.dev</a><span aria-hidden="true">/</span><a href="https://openorigin.sh">OpenOrigin</a><button type="button" class="ls" id="ls" aria-label="Dark mode" aria-pressed="false"><svg viewBox="-16.79895 0 104.156 104.156" aria-hidden="true"><path id="ls-path" fill="currentColor" d="M70.5581 15.3768L70.5581 88.7878C70.5581 98.8753 65.3456 104.126 55.335 104.126L15.2231 104.126C5.18249 104.126 0 98.8753 0 88.7878L0 15.3768C0 5.25092 5.18249 0 15.2231 0L55.335 0C65.3456 0 70.5581 5.25092 70.5581 15.3768ZM17.505 13.8281C14.6343 13.8281 13.4699 14.9625 13.4699 17.8415L13.4699 41.5462C13.4699 44.4168 14.6343 45.5512 17.505 45.5512L52.8609 45.5512C55.77 45.5512 56.9344 44.4168 56.9344 41.5462L56.9344 17.8415C56.9344 14.9625 55.77 13.8281 52.8609 13.8281Z"/></svg></button></header>
+<main>
+<div class="head">
+<button type="button" class="mark" aria-label="Play the mark"><span class="mk" data-kind="hourglass" data-industry aria-hidden="true"><svg viewBox="13.1 0 77 44" width="70.0" height="40" fill="currentColor" class="mk-face" aria-hidden="true"><g class="mk-r1"><path class="mk-left" d="M13.1 45L25.8 23L51.2 23L63.9 45Z"/><path class="mk-right" d="M25.8 21L13.1 -1L63.9 -1L51.2 21Z"/><path class="mk-slash" d="M13.1 -1H51.2L63.9 21H25.8Z"/><path class="mk-diamond" d="M38.95 24H64.35L52.8 44H27.4Z"/></g><g class="mk-hg2"><path d="M65.9 22L53.2 0L78.6 0L65.9 22Z"/><path d="M53.2 44L65.9 22L65.9 22L78.6 44Z"/></g></svg></span></button>
+<p class="pills"><span class="pill">Income</span></p>
+<h1>Year<wbr>Yield</h1>
+<p class="tag">What a year&rsquo;s work will bring in.</p>
+<p class="line">YearYield has a calculator for each way of earning. Put in your own numbers and see what the year leaves you, in a low year and a high one, and when the money lands.</p>
+<p class="line">Farming is open. Twelve more industries are coming.</p>
+<p class="tech">Each calculator is one page that runs in your browser. What you type stays there unless you share it or email it to yourself. It covers the United States, Mexico, Brazil and Spain, in English, Spanish and Portuguese. One button hands your numbers to your own agent to check. CropCalculator is open source, under Apache 2.0.</p>
+<p class="heroacts"><a class="act" href="https://yield.magnitude.money/crop/">Open CropCalculator</a><button type="button" class="act" data-agent="agent-yearyield.dev">Share with my agent <span class="pill badge">free</span></button></p>
+</div>
+<div class="codetabs"><div role="tablist" aria-label="Examples"><button type="button" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true">Farming</button><button type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false">Driving</button><button type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false">Real estate</button></div><span class="preview">EXAMPLES · NOT FORECASTS</span></div><div class="code" role="tabpanel" id="pane-0" aria-labelledby="tab-0"><div><span>You put in</span><button type="button">Copy</button></div><pre>What will my harvest bring in this year?
+120 acres rotating corn and soybeans</pre><div><span>You get back</span></div><pre> $82,170  Sales (average of both years)
+-$10,800  Seeding
+-$24,600  Cultivating
+ -$8,400  Harvesting
+
+ $38,370  What you keep
+ $26,045  In a low year
+ $50,696  In a high year
+
+When it lands
+ $49,302  Oct 15, 2026
+ $32,868  Feb 15, 2027</pre></div><div class="code" role="tabpanel" id="pane-1" aria-labelledby="tab-1" hidden><div><span>You put in</span><button type="button">Copy</button></div><pre>What will my driving bring in this year?
+30 hours a week on Uber</pre><div><span>You get back</span></div><pre>$30,624  Pay for the year
+-$3,629  Fuel
+-$2,592  Upkeep and tires
+-$2,592  Wear on the car
+  -$480  Tolls and parking
+  -$360  Insurance
+  -$240  Phone and data
+
+$20,731  What you keep
+$16,138  In a low year
+$25,325  In a high year
+
+When it lands
+   $454  Each week you drive
+   $322  A week in the slow stretch</pre></div><div class="code" role="tabpanel" id="pane-2" aria-labelledby="tab-2" hidden><div><span>You put in</span><button type="button">Copy</button></div><pre>What will my closings bring in this year?
+9 closings a year, 5 buyers and 4 listings</pre><div><span>You get back</span></div><pre> $93,195  Commission
+-$27,959  Broker split
+ -$5,592  Franchise fee
+ -$2,700  Transaction fees
+ -$1,000  Listing costs
+   -$600  Desk fee
+   -$900  MLS and board dues
+ -$2,400  Marketing
+
+ $52,045  What you keep
+ $38,059  In a low year
+ $66,031  In a high year
+
+When it lands
+  $6,327  Each closing you expect</pre></div>
+<div class="pagetabs" role="tablist" aria-label="About YearYield"><button type="button" role="tab" id="pt-industries" aria-controls="tab-industries" aria-selected="true">Industries</button><button type="button" role="tab" id="pt-how" aria-controls="tab-how" aria-selected="false">How it works</button><button type="button" role="tab" id="pt-agents" aria-controls="tab-agents" aria-selected="false">For agents</button><button type="button" role="tab" id="pt-why" aria-controls="tab-why" aria-selected="false">Why</button></div>
+<div class="pagepanel" role="tabpanel" id="tab-industries" aria-labelledby="pt-industries" tabindex="-1">
+<section class="sec" id="pieces" aria-label="Every industry"><nav class="list" aria-label="Industries"><h2>Industries</h2><p class="ooline">One calculator for each way of earning. Farming is open, and twelve more are coming.</p><ul><li class="here"><div class="row"><span class="n">YearYield</span><button type="button" class="info" aria-expanded="false" aria-controls="def-0" aria-label="What YearYield is"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="acts"><button type="button" class="act" data-agent="agent-yearyield.dev">Share with my agent <span class="pill badge">free</span></button></span></div><p class="def" id="def-0" hidden>What a year's work will bring in, with a calculator for each way of earning. Farming is open.</p></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Farming</span><span class="pill badge st built">Open</span><a class="act go" href="https://yield.magnitude.money/crop/">CropCalculator</a><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-0" aria-label="What Farming works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-0" aria-label="An example for Farming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-0" hidden>Count by crop, acre, row or tree. It works out sales, the cost of seeding, cultivating and harvesting, a low and a high year, and when each payment lands.</p><div class="code childcode" id="code-0-0" hidden><pre>What will my harvest bring in this year?
+120 acres rotating corn and soybeans
+
+$38,370  What you keep
+$26,045  In a low year
+$50,696  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Driving</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-1" aria-label="What Driving works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-1" aria-label="An example for Driving"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-1" hidden>For rideshare and delivery. It takes off fuel, upkeep, wear, tolls and cash-out fees, and shows what an hour and a mile really pay.</p><div class="code childcode" id="code-0-1" hidden><pre>What will my driving bring in this year?
+30 hours a week on Uber
+
+$20,731  What you keep
+$16,138  In a low year
+$25,325  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Real estate</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-2" aria-label="What Real estate works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-2" aria-label="An example for Real estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-2" hidden>Count by closing. It works out your broker split, franchise fee and cap, and the last day you can sign and still close this year.</p><div class="code childcode" id="code-0-2" hidden><pre>What will my closings bring in this year?
+9 closings a year, 5 buyers and 4 listings
+
+$52,045  What you keep
+$38,059  In a low year
+$66,031  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Sales</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-3" aria-label="What Sales works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-3" aria-label="An example for Sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-3" hidden>Base and commission, with tiers, quota, bonus and draw, and the month each check lands.</p><div class="code childcode" id="code-0-3" hidden><pre>What will my sales bring in this year?
+2 sales a month at $25,000 each
+
+$112,000  What you keep
+ $98,400  In a low year
+$126,400  In a high year
+
+Made-up numbers, to show how it answers.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Fishing</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-4" aria-label="What Fishing works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-4" aria-label="An example for Fishing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-4" hidden>Count by trip, whether you run the boat or crew on a share, before or after trip costs.</p><div class="code childcode" id="code-0-4" hidden><pre>What will my season bring in this year?
+28 trips of 2,500 pounds
+
+$48,741  What you keep
+$27,925  In a low year
+$69,557  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Construction</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-5" aria-label="What Construction works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-5" aria-label="An example for Construction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-5" hidden>Count by job. It works out draws, retainage, change orders, overruns and what you carry until you&#x27;re paid.</p><div class="code childcode" id="code-0-5" hidden><pre>What will my jobs bring in this year?
+10 jobs a year at $28,458
+
+$68,180  What you keep
+$38,623  In a low year
+$80,567  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Hospitality</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-6" aria-label="What Hospitality works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-6" aria-label="An example for Hospitality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-6" hidden>Busy and quiet shifts, wages and tips, tip-out, and what comes in cash or by card.</p><div class="code childcode" id="code-0-6" hidden><pre>What will my shifts bring in this year?
+5 shifts a week, 3 of them busy
+
+$29,167  What you keep
+$23,923  In a low year
+$34,411  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Creative</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-7" aria-label="What Creative works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-7" aria-label="An example for Creative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-7" hidden>Pieces, shows and gigs, with the gallery&#x27;s or agent&#x27;s share, deposits and royalties, and what an hour really pays.</p><div class="code childcode" id="code-0-7" hidden><pre>What will my work bring in this year?
+24 pieces and 10 shows or gigs a year
+
+$33,270  What you keep
+$24,443  In a low year
+$42,098  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Services</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-8" aria-label="What Services works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-8" aria-label="An example for Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-8" hidden>Regular clients and visits, with the season, rain-outs, drive time and unpaid invoices.</p><div class="code childcode" id="code-0-8" hidden><pre>What will my clients bring in this year?
+32 regular clients
+
+$43,865  What you keep
+$36,520  In a low year
+$51,209  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Labor</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-9" aria-label="What Labor works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-9" aria-label="An example for Labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-9" hidden>Job after job, by the hour or by the piece, with overtime and the gaps between jobs.</p><div class="code childcode" id="code-0-9" hidden><pre>What will my work bring in this year?
+50 weeks of work
+
+$39,923  What you keep
+$33,907  In a low year
+$45,938  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Healthcare</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-10" aria-label="What Healthcare works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-10" aria-label="An example for Healthcare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-10" hidden>Shifts, nights, weekends and call, a per diem job, and the months with three paychecks.</p><div class="code childcode" id="code-0-10" hidden><pre>What will my shifts bring in this year?
+3 shifts of 12 hours a week
+
+$105,085  What you keep
+ $94,544  In a low year
+$115,627  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Retirement</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-11" aria-label="What Retirement works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-11" aria-label="An example for Retirement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-11" hidden>Several incomes at once, the real payday for each, and how long savings last.</p><div class="code childcode" id="code-0-11" hidden><pre>What will my retirement bring in this year?
+A public pension, a small one from work and some savings
+
+$41,905  What you keep
+$40,225  In a low year
+$43,585  In a high year
+
+An example, not a forecast.</pre></div></li><li class="child"><div class="row"><svg class="nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg><span class="n">Contract</span><span class="pill badge st">Coming soon</span><span class="tools"><button type="button" class="info" aria-expanded="false" aria-controls="def-0-12" aria-label="What Contract works out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button type="button" class="codebtn" aria-expanded="false" aria-controls="code-0-12" aria-label="An example for Contract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></button></span></div><p class="def" id="def-0-12" hidden>Billed time, projects and retainers, with unbilled hours, late payers and the dates tax money is due.</p><div class="code childcode" id="code-0-12" hidden><pre>What will my contracts bring in this year?
+3 billed days a week at $800
+
+ $92,640  What you keep
+ $72,480  In a low year
+$112,800  In a high year
+
+An example, not a forecast.</pre></div></li></ul></nav></section>
+</div>
+<div class="pagepanel" role="tabpanel" id="tab-how" aria-labelledby="pt-how" tabindex="-1">
+<section class="sec" id="how" aria-labelledby="how-t"><h2 id="how-t">How it works</h2>
+<p class="lead">Put in what you know about your work. The year works itself out as you type.</p>
+<dl class="rules"><div><dt>Your numbers, your trade.</dt><dd>Each calculator asks in the words of the work: acres and bushels, closings and splits, shifts and tips.</dd></div><div><dt>What you keep.</dt><dd>It takes your costs off and shows what the year leaves you, not only what it brings in.</dd></div><div><dt>A low year and a high one.</dt><dd>Say how much your prices can swing, and see both ends.</dd></div><div><dt>When it lands.</dt><dd>The dates and amounts of your payments, so you can see the gap before each one.</dd></div><div><dt>Looking ahead, or back.</dt><dd>Forward estimates the year to come. Results works from what really happened.</dd></div><div><dt>Where you are.</dt><dd>The United States, Mexico, Brazil and Spain, in English, Spanish and Portuguese.</dd></div></dl>
+<p class="muted">The calculator runs in your browser. What you type stays there unless you share it or email it to yourself.</p>
+</section>
+</div>
+<div class="pagepanel" role="tabpanel" id="tab-agents" aria-labelledby="pt-agents" tabindex="-1">
+<section class="sec" id="agents" aria-labelledby="agents-t"><h2 id="agents-t">For agents</h2>
+<p class="lead">A person can hand an agent their year, and the agent can check it.</p>
+<dl class="rules"><div><dt>Today.</dt><dd>The calculator has a button called <strong>Ask my agent to verify</strong>. It copies your numbers and the answer as text, for you to paste into Claude, ChatGPT or any other agent.</dd></div><div><dt>Next.</dt><dd>One call an agent can make by itself: an industry and its numbers in, the year out. It gives the same answer as the page. It&rsquo;s built, and it isn&rsquo;t open yet.</dd></div></dl>
+<div class="code"><div><span>Request · not open yet</span></div><pre>{
+  &quot;industry&quot;: &quot;realestate&quot;,
+  &quot;region&quot;: &quot;US&quot;,
+  &quot;year&quot;: 2026,
+  &quot;inputs&quot;: {
+    &quot;price&quot;: 400000,
+    &quot;buyers&quot;: 8,
+    &quot;buyerRate&quot;: 2.5,
+    &quot;split&quot;: 30,
+    &quot;franchise&quot;: 6,
+    &quot;swing&quot;: 20
+  }
+}</pre><div><span>Response</span></div><pre>{
+  &quot;net&quot;: 51200,
+  &quot;low&quot;: 40960,
+  &quot;high&quot;: 61440
+}</pre></div>
+<p class="muted">Eight sales at $400,000 each. The full answer also lists every cost and when the money lands. Shapes may change.</p>
+</section>
+</div>
+<div class="pagepanel" role="tabpanel" id="tab-why" aria-labelledby="pt-why" tabindex="-1">
+<section class="sec" id="problem" aria-labelledby="problem-t"><h2 id="problem-t">The problem</h2>
+<p class="lead">Most tools for money expect the same paycheck every two weeks. A lot of work doesn&rsquo;t pay that way.</p>
+<dl class="rules"><div><dt>Pay comes in lumps.</dt><dd>A harvest, a closing, a season, a finished job.</dd></div><div><dt>Costs come first.</dt><dd>Seed, fuel, materials and fees go out before the money comes in.</dd></div><div><dt>Every trade counts differently.</dt><dd>A farm thinks in acres, a boat in trips, a nurse in shifts.</dd></div></dl>
+</section>
+
+<section class="sec" id="solution" aria-labelledby="solution-t"><h2 id="solution-t">Solution</h2>
+<p class="lead">YearYield has one calculator for each way of earning, and they all answer the same question: what will this year bring in?</p>
+<dl class="rules"><div><dt>The whole year at once.</dt><dd>What comes in, what goes out, and what&rsquo;s left.</dd></div><div><dt>The dates as well as the total.</dt><dd>So you know which months have to carry the others.</dd></div><div><dt>Something to plan from.</dt><dd>Take the answer to your agent or your family.</dd></div></dl>
+</section>
+</div>
+<section class="sec faq" id="faq" aria-labelledby="faq-t"><h2 id="faq-t">Questions</h2><div class="qs"><details><summary>What does it cost?</summary><p>Nothing.</p></details><details><summary>Which industries are open?</summary><p>Farming. <a href="https://yield.magnitude.money/crop/">CropCalculator</a> is open now. The other twelve are coming.</p></details><details><summary>Where do my numbers go?</summary><p>They stay in your browser. In the United States you can press <strong>Email myself</strong>, and they go through our server so the email can be sent. If you share a link, your numbers are inside that link, so anyone you give it to can read them. If you ask your agent, you&rsquo;re the one who pastes them.</p></details><details><summary>How good is the estimate?</summary><p>As good as the numbers you put in. It does the arithmetic and shows a low and a high year. The examples on this page are only examples.</p></details><details><summary>Is this financial or tax advice?</summary><p>No. It&rsquo;s an estimate made from your own numbers.</p></details><details><summary>Who made it?</summary><p>The team at Magnitude Inc., as part of OpenOrigin.</p></details></div></section>
+<dialog class="agent" id="agent-yearyield.dev" aria-labelledby="agent-yearyield.dev-t"><div class="agent-head"><h2 id="agent-yearyield.dev-t">Share YearYield with your agent</h2><button type="button" class="agent-close" aria-label="Close">×</button></div><p>Copy this into your LLM. It says what YearYield works out and how to use it with you.</p><div class="code"><div><span>Markdown</span><button type="button">Copy</button></div><pre># YearYield
+
+What a year&#x27;s work will bring in, with a calculator for each way of earning. Farming is open.
+
+- What it answers: what will this year bring in, what is left after costs, a low and a high year, and when the money lands.
+- Open now: Farming, at https://yield.magnitude.money/crop/
+- Coming: Driving, Real estate, Sales, Fishing, Construction, Hospitality, Creative, Services, Labor, Healthcare, Retirement, Contract.
+- Countries: United States, Mexico, Brazil, Spain. Languages: English, Spanish, Portuguese.
+- It runs in the person&#x27;s browser. What they type stays there unless they share it or email it to themselves. A shared link holds the numbers in it.
+- For you, the agent: the person can press &quot;Ask my agent to verify&quot; in the calculator and paste you their numbers and the answer. Check the arithmetic, ask about anything missing, and say what you&#x27;re unsure of. There is no address you can call yet.
+- It&#x27;s an estimate from the person&#x27;s own numbers. It isn&#x27;t financial or tax advice.
+- Free. Made by Magnitude Inc., as part of OpenOrigin (https://openorigin.sh).
+</pre></div></dialog>
+</main>
+<footer class="foot"><span class="made"><svg viewBox="0 0 77 44" fill="currentColor" aria-hidden="true"><path d="M0 44L25.4033 0L38.1051 22L25.4033 44Z"/><path d="M38.1051 22L50.8066 0L76.2101 44L50.8069 44Z"/></svg><span>© 2026 · Made by <a href="https://inc.magnitude.money">Magnitude</a> · <span class="lic-inline">Apache 2 license <button type="button" class="info" aria-expanded="false" aria-controls="lic-foot" aria-label="About the Apache 2 license" data-stay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></span></span></span><div class="def lic-def" id="lic-foot" hidden><p>Use it, change it and share it, commercially too. In return:</p><ul><li>Keep the copyright notice and a copy of the license.</li><li>Credit the authors: keep the attributions in the NOTICE file.</li><li>Mark the files you change.</li><li>Don&rsquo;t use Magnitude&rsquo;s names or marks to promote your work.</li><li>Each contributor licenses you any patent of theirs the code needs; that ends if you sue claiming the code infringes a patent.</li><li>It comes as is, with no warranty.</li></ul><a href="https://www.apache.org/licenses/LICENSE-2.0">Read the license</a></div><p class="tm">Uber and the other products named here are trademarks of their owners, who don&rsquo;t make or endorse YearYield.</p></footer>
+<script>
+(function(){
+var HG=['M13.1 45L25.8 23L51.2 23L63.9 45Z','M25.8 21L13.1 -1L63.9 -1L51.2 21Z'];
+var HGC=['M25.8 44L38.5 22L38.5 22L51.2 44Z','M38.5 22L25.8 0L51.2 0L38.5 22Z'];
+var reduced=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches};
+function setHg(m,closed){var p=closed?HGC:HG;m.querySelector('.mk-left').setAttribute('d',p[0]);m.querySelector('.mk-right').setAttribute('d',p[1]);m.toggleAttribute('data-hg-pair',closed)}
+function on(m){var k=m.dataset.kind;
+ if(k==='M')return (+m.dataset.turns||0)%2===1;
+ if(k==='hourglass')return m.hasAttribute('data-hg-pair');
+ if(k==='hexagon')return m.hasAttribute('data-currency');
+ return m.hasAttribute('data-double-r')}
+function tap(m){var k=m.dataset.kind;
+ if(k==='M'){var t=(+m.dataset.turns||0)+1;m.dataset.turns=t;m.style.setProperty('--turn',t*180+'deg');m.toggleAttribute('data-hourglass',t%2===1);return}
+ if(k==='hexagon'){m.toggleAttribute('data-currency');return}
+ if(k==='r'||k==='F'){m.toggleAttribute('data-double-r');return}
+ if(k==='hourglass'){var closed=m.hasAttribute('data-hg-pair');
+  if(!closed||reduced())return setHg(m,!closed);
+  m.dataset.hgPhase='swap';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){m.dataset.hgPhase='return';setHg(m,false);clearTimeout(m._p);m._p=setTimeout(function(){delete m.dataset.hgPhase},500)})})}}
+function play(m){tap(m);clearTimeout(m._b);m._b=setTimeout(function(){if(on(m))tap(m)},2000)}
+document.querySelectorAll('.mark').forEach(function(b){b.addEventListener('click',function(){play(b.querySelector('.mk'))})});
+document.querySelectorAll('.bm').forEach(function(b){if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))b.dataset.tip='Press Ctrl+D to bookmark'});
+document.querySelectorAll('.top .mk').forEach(function(m){m.addEventListener('click',function(e){e.preventDefault();play(m)})});
+})();
+</script><script>
+(function(){
+var open=null,timer;
+function set(b,on){var t=document.getElementById(b.getAttribute('aria-controls')),c=b.closest('.c'),row=c&&c.parentNode;
+ if(c&&on&&c.classList.contains('info-on'))return;
+ var h=c&&c.offsetHeight,y=b.getBoundingClientRect().top;
+ if(c&&on){row.querySelectorAll('.c').forEach(function(x){if(x!==c)x.style.height=x.offsetHeight+'px'});row.classList.add('one-open');c.style.minHeight=h+'px'}
+ b.setAttribute('aria-expanded',on);t.hidden=!on;
+ if(!c)return;
+ c.classList.toggle('info-on',on);
+ if(!on){c.style.minHeight='';row.classList.remove('one-open');row.querySelectorAll('.c').forEach(function(x){x.style.height=''});return}
+ c.style.minHeight=(h+t.offsetHeight+4)+'px';var dy=y-b.getBoundingClientRect().top;if(dy>0)c.style.minHeight=(c.offsetHeight+dy)+'px'}
+function close(){clearTimeout(timer);if(open){set(open,false);open=null}}
+function show(b){if(open===b){clearTimeout(timer);if(!b.hasAttribute('data-stay'))timer=setTimeout(close,+b.dataset.ms||8000);return}
+ close();open=b;set(b,true);clearTimeout(timer);if(!b.hasAttribute('data-stay'))timer=setTimeout(close,+b.dataset.ms||8000)}
+document.querySelectorAll('.info').forEach(function(b){
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open===b?close():show(b)});
+ b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(b)});
+});
+})();
+</script><script>
+(function(){var b=document.getElementById("ls"),path=document.getElementById("ls-path"),root=document.documentElement,
+ ON="M70.5581 15.3768L70.5581 88.7878C70.5581 98.8753 65.3456 104.126 55.335 104.126L15.2231 104.126C5.18249 104.126 0 98.8753 0 88.7878L0 15.3768C0 5.25092 5.18249 0 15.2231 0L55.335 0C65.3456 0 70.5581 5.25092 70.5581 15.3768ZM17.505 13.8281C14.6343 13.8281 13.4699 14.9625 13.4699 17.8415L13.4699 41.5462C13.4699 44.4168 14.6343 45.5512 17.505 45.5512L52.8609 45.5512C55.77 45.5512 56.9344 44.4168 56.9344 41.5462L56.9344 17.8415C56.9344 14.9625 55.77 13.8281 52.8609 13.8281Z",OFF="M70.5581 15.3768L70.5581 88.7878C70.5581 98.9137 65.3456 104.126 55.335 104.126L15.2231 104.126C5.18249 104.126 0 98.9137 0 88.7878L0 15.3768C0 5.28936 5.18249 0 15.2231 0L55.335 0C65.3456 0 70.5581 5.28936 70.5581 15.3768ZM17.505 58.6135C14.6343 58.6135 13.4699 59.7478 13.4699 62.6185L13.4699 86.3316C13.4699 89.2022 14.6343 90.3366 17.505 90.3366L52.8609 90.3366C55.77 90.3366 56.9344 89.2022 56.9344 86.3316L56.9344 62.6185C56.9344 59.7478 55.77 58.6135 52.8609 58.6135Z";
+ function dark(){var t=root.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+ function paint(){var d=dark();path.setAttribute("d",d?OFF:ON);b.setAttribute("aria-pressed",String(d))}
+ b.addEventListener("click",function(){var t=dark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("splash:theme",t)}catch(e){}paint()});
+ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);paint()})();
+</script><script>
+document.querySelectorAll('.codetabs').forEach(function(bar){
+var tabs=[].slice.call(bar.querySelectorAll('[role=tab]'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){
+var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
+});
+</script><script>
+document.querySelectorAll('.code button').forEach(function(b){b.addEventListener('click',function(){
+var t=b.closest('div').nextElementSibling.textContent;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){});
+})});
+</script><script>
+document.querySelectorAll('.codebtn').forEach(function(b){b.addEventListener('click',function(){
+ var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);
+ document.getElementById(b.getAttribute('aria-controls')).hidden=!on})});
+document.querySelectorAll('form.capture').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+ var input=f.querySelector('input'),u=window.mmUtm||{},body=JSON.stringify({email:input.value.trim(),source:f.dataset.source,isManualSubmit:true,skipEmailTrigger:true,
+  attribution:{utmSource:u.source,utmMedium:u.medium,utmCampaign:u.campaign}});
+ fetch('https://www.magnitude.money/api/waitlist/submit',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});
+ f.hidden=true;var done=f.parentNode.querySelector('.capture-done');if(done)done.hidden=false})});
+document.querySelectorAll('[data-tier]').forEach(function(b){b.addEventListener('click',function(){
+ var d=document.getElementById(b.dataset.agent),f=d.querySelector('form');
+ d.querySelector('.eyebrow').textContent=b.dataset.tierName;
+ d.querySelector('h2').textContent=b.dataset.cta.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ');
+ var w='work' in b.dataset?'work email':'email';d.querySelector('.ask').textContent='Enter your '+w+' and we’ll be in touch.';
+ f.querySelector('input').placeholder='Enter your '+w;
+ f.dataset.source=d.dataset.sourcePrefix+'-'+b.dataset.tier;f.hidden=false;f.reset();d.querySelector('.capture-done').hidden=true})});
+document.querySelectorAll('[data-agent]').forEach(function(b){var d=document.getElementById(b.dataset.agent);
+ b.addEventListener('click',function(){d.showModal()});
+ d.querySelector('.agent-close').addEventListener('click',function(){d.close()});
+ d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+</script><script>
+(function(){
+var bar=document.querySelector('.pagetabs');if(!bar)return;
+var tabs=[].slice.call(bar.querySelectorAll('[role=tab]'));
+var home={};tabs.forEach(function(t){var p=document.getElementById(t.getAttribute('aria-controls'));
+  home[t.id.slice(3)]=t;[].forEach.call(p.querySelectorAll('[id]'),function(el){if(!home[el.id])home[el.id]=t})});
+function show(t,focusSection){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);
+  x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  bar.scrollLeft=Math.max(0,t.offsetLeft-bar.offsetLeft-16);
+  if(focusSection){var el=document.getElementById(focusSection);if(el&&el!==t)el.scrollIntoView({block:'start'})}}
+function fromHash(){var h=decodeURIComponent(location.hash.slice(1));var t=home[h];if(t){show(t,home[h]===t&&h!==t.id.slice(3)?h:null);
+  if(h===t.id.slice(3))bar.scrollIntoView({block:'start'});return true}return false}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t);history.replaceState(null,'','#'+t.id.slice(3));
+  t.scrollIntoView({block:'nearest',inline:'nearest'})});
+  t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+  e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()})});
+if(!fromHash())show(tabs[0]);
+window.addEventListener('hashchange',fromHash);
+})();
+</script><script>
+(function(){var y=new Date().getFullYear();if(!(y>2026))return;
+function fix(n){if(n.data.indexOf("\u00a9 2026")>-1&&n.parentNode&&n.parentNode.nodeName!="SCRIPT")n.data=n.data.replace("\u00a9 2026","\u00a9 "+y)}
+function walk(r){if(r.nodeType==3)return fix(r);var w=document.createTreeWalker(r,4),n;while(n=w.nextNode())fix(n)}
+walk(document.body);})();</script>
+</body></html>
