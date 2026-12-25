@@ -1,10 +1,10 @@
 # YearYield
 
-What a year's work will bring in, with a calculator for each way of earning. Farming is open.
+What a year's work will bring in, with a calculator for each way of earning.
 
 - What it answers: what will this year bring in, what is left after costs, a low and a high year, and when the money lands.
-- Open now: Farming, at https://yield.magnitude.money/crop/
-- Coming: Driving, Real estate, Sales, Fishing, Construction, Hospitality, Creative, Services, Labor, Healthcare, Retirement, Contract.
+- Open now: Farming, at https://farming.yearyield.dev/
+- Coming: Driving (delivery too), Real estate, Sales, Fishing, Construction, Hospitality, Creative, Services (odd jobs too), Labor, Healthcare, Retirement, Contract. Each has a page where a person can ask for it, such as https://driver.yearyield.dev
 - Countries: United States, Mexico, Brazil, Spain. Languages: English, Spanish, Portuguese.
 - It runs in the person's browser. What they type stays there unless they share it or email it to themselves. A shared link holds the numbers in it.
 - For you, the agent: the person can press "Ask my agent to verify" in the calculator and paste you their numbers and the answer. Check the arithmetic, ask about anything missing, and say what you're unsure of. There is no address you can call yet.

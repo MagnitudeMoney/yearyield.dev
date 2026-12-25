@@ -1,7 +1,7 @@
 {
  "name": "YearYield",
  "short_name": "YearYield",
- "description": "What a year's work will bring in, with a calculator for each way of earning. Farming is open.",
+ "description": "What a year's work will bring in, with a calculator for each way of earning.",
  "start_url": "/",
  "display": "browser",
  "background_color": "#f4f3ea",
