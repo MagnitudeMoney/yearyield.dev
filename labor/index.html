@@ -1,0 +1,906 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>WageCalculator</title>
+<link rel="canonical" href="https://labor.yearyield.dev/">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f3ea;--fg:#1b1f1d;--muted:#5f665f;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f665f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");--rule:#dddbcc;--surface:#fbfaf4;--pill:#e9e8da;--accent:#46682f;--loss:#a33a2a;
+--display:"Newsreader",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141512;--fg:#e9e9e2;--muted:#a2a597;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a597' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");--rule:#393b32;--surface:#1b1c18;--pill:#2a2b24;--accent:#a3c77a;--loss:#e08a78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141512;--fg:#e9e9e2;--muted:#a2a597;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a597' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");--rule:#393b32;--surface:#1b1c18;--pill:#2a2b24;--accent:#a3c77a;--loss:#e08a78;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--rule)}
+a:hover{text-decoration-color:currentColor}
+.wrap{max-width:68rem;margin-inline:auto;display:flex;flex-direction:column;gap:40px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:15px;color:var(--muted)}
+.top b{font-weight:500;color:var(--fg)}
+.head{display:flex;flex-direction:column;gap:16px;max-width:40rem}
+.hero{display:grid;gap:32px}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,40rem) auto;justify-content:space-between;align-items:start}}
+.picks{display:flex;flex-direction:column;gap:8px}
+.picks-h{display:flex;justify-content:space-between;align-items:center;gap:16px;height:16px}
+.picks-h .link{font-size:13px;line-height:16px}
+.hacts{display:flex;align-items:center;gap:16px}
+.sharepick{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--accent)}
+.sharepick:hover{text-decoration:underline;text-underline-offset:3px}
+.sharepick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pickq{font:400 16px/24px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:8px 16px;width:100%;box-sizing:border-box}
+.pickq:focus{outline:none;border-color:var(--fg)}
+.qwrap{position:relative}
+.qwrap .pickq{border-radius:999px;padding:12px 84px 12px 20px;line-height:24px}
+.qyes{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:36px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;font:500 14px/36px var(--body);background:var(--fg);color:var(--bg)}
+.qyes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pickgrid .match{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--accent);border-radius:12px;background:var(--pill)}
+.pickgrid .match .e{font-size:56px}
+.pickgrid .match b{font:400 28px/1.1 var(--display);color:var(--fg);flex:1;min-width:0;overflow-wrap:anywhere}
+.pickgrid .match .ask{flex:none;padding:8px 20px}
+.picks .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.pickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:900px){.picks{width:22rem}}
+.pickgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 8px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;cursor:pointer;font:400 12px/16px var(--body);color:var(--muted);transition:border-color 150ms ease,background-color 150ms ease}
+.pickgrid button:hover{border-color:var(--muted)}
+.pickgrid button[aria-pressed="true"]{border-color:var(--accent);background:var(--pill);color:var(--fg);font-weight:500}
+.pickgrid .e{font-size:28px;line-height:1}
+.pickgrid .big{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:16px;padding:16px 20px;border-color:var(--accent);background:var(--pill);text-align:left}
+.pickgrid .big .e{font-size:56px}
+.pickgrid .big b{font:400 28px/1.1 var(--display);color:var(--fg);flex:1}
+.pill{align-self:flex-start;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:var(--pill);border-radius:999px;padding:4px 12px;margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.line{font-size:clamp(17px,2.4vw,19px);margin:0;text-wrap:pretty}
+[hidden]{display:none!important}
+.example{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.left{display:flex;flex-direction:column;gap:40px;min-width:0}
+.right{display:flex;flex-direction:column;gap:24px;min-width:0;align-self:stretch}
+@media (max-width:899px){.left,.right{display:contents}.head{order:1}.picks{order:2}#calc{order:3}.side{order:4}}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 22rem}}
+form{display:flex;flex-direction:column;gap:32px;min-width:0}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:16px 0 0;display:flex;flex-direction:column;gap:16px;min-width:0}
+legend{float:left;width:100%;padding:0;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+legend+*{clear:both}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);min-width:0}
+input[type=number],input[type=text],input[type=date],select{font:500 16px/24px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:var(--chev);background-position:right 16px center;background-size:16px 16px;background-repeat:no-repeat}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--pill);border-radius:10px;padding:4px;align-self:flex-start}
+.seg button{font:500 14px/20px var(--body);color:var(--muted);background:none;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.check{display:flex;align-items:flex-start;gap:8px;font-size:15px;cursor:pointer}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent);flex:none}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.ask{font:500 15px/24px var(--body);color:var(--bg);background:var(--fg);border:1px solid var(--fg);border-radius:999px;padding:8px 16px;cursor:pointer}
+.ask:hover{opacity:.85}
+.ytabs{display:flex;width:100%;align-self:stretch}
+.ytabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px}
+.ytabs b{font:500 13px/16px var(--body);font-variant-numeric:tabular-nums;color:var(--muted)}
+.ytabs b.loss{color:var(--loss,#a33)}
+.ytabs button[aria-pressed="true"] b{color:var(--fg)}
+.modebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+form.easy [data-adv]{display:none!important}
+.acts2{display:flex;flex-direction:column;gap:8px}
+.ask2{font:500 15px/24px var(--body);color:var(--fg);background:none;border:1px solid var(--rule);border-radius:999px;padding:8px 16px;cursor:pointer}
+.ask2:hover{background:var(--pill)}
+.sharelink{font:13px/20px var(--mono);width:100%;margin-top:8px;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg)}
+dialog.agent{width:min(36rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--fg);padding:24px}
+dialog.agent::backdrop{background:rgb(0 0 0 / .4)}
+.notice p{margin:0;max-width:none}
+dialog.agent>div{display:flex;flex-direction:column;gap:16px}
+.agent-head{display:flex;align-items:baseline;gap:16px}
+.agent-head h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.15;margin:0;flex:1;text-wrap:balance}
+.agent-close{all:unset;cursor:pointer;font-size:24px;line-height:1;color:var(--muted);padding:0 4px}
+.agent-close:hover{color:var(--fg)}
+.agent pre{font:13px/1.6 var(--mono);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:16px;margin:0;white-space:pre-wrap;max-height:45vh;overflow:auto}
+.agent textarea{font:16px/1.5 var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px;width:100%;box-sizing:border-box;resize:vertical}
+.agent .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.split{display:flex;flex-direction:column;gap:8px}
+.split input[type=range]{width:100%;accent-color:var(--accent)}
+.split .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.chip{font:500 14px/20px var(--body);color:var(--fg);background:var(--pill);border:0;border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip:hover{background:var(--rule)}
+.yr{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:.12em}
+.yr:hover{text-decoration-style:solid}
+.link{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.item{display:flex;flex-direction:column;gap:16px}
+.item h3{font-family:var(--display);font-weight:500;font-size:22px;margin:0}
+.side{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:24px;min-width:0}
+.answer{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.answer .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.big{font-family:var(--display);font-size:48px;line-height:1;letter-spacing:-.02em;margin:16px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.loss{color:var(--loss)}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 0;font-variant-numeric:tabular-nums}
+dt{color:var(--muted)}dd{margin:0;text-align:right;padding-left:16px}
+dl .sum{border-top:1px solid var(--rule);padding-top:8px;color:var(--fg);font-weight:500}
+.range{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-variant-numeric:tabular-nums}
+.range div{background:var(--bg);border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.range span{font-size:12px;color:var(--muted)}
+.range b{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.range .on{outline:2px solid var(--accent)}
+ul.pay{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-variant-numeric:tabular-nums}
+ul.pay li{display:flex;justify-content:space-between;gap:16px}
+.foot{position:relative}
+.lens{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.lsw{position:relative;width:36px;height:20px;border:0;border-radius:999px;background:var(--rule);cursor:pointer;padding:0;flex:none;transition:background-color 150ms ease}
+.lsw span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform 150ms ease}
+.lsw[aria-checked="true"]{background:var(--accent)}
+.lsw[aria-checked="true"] span{transform:translateX(16px)}
+.lsw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lensbay{display:flex;flex-direction:column;gap:32px;margin-bottom:24px;scroll-margin-top:24px}
+@media (min-width:900px){.lensbay{width:22rem;align-self:flex-end}}
+.lensbay[hidden]{display:none}
+.lensphone{position:relative;flex:none;width:100%;max-width:22rem;margin-inline:auto;aspect-ratio:630/1275;filter:drop-shadow(0 12px 32px rgba(0,0,0,.18))}
+.lensphone img{position:absolute;inset:0;width:100%;height:100%}
+.lensphone video{position:absolute;left:5.71%;top:2.27%;width:88.89%;height:95.29%;object-fit:cover;border-radius:13%/6%;background:#000}
+.lenssay{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.lenssay h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.15;margin:0;text-wrap:balance}
+.lenssay p{margin:0;color:var(--muted);text-wrap:pretty}
+.lenssay .ask{margin-top:8px;text-decoration:none}
+.lenssay [hidden]{display:none}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pickgrid .e img,.pickgrid .e .mono{width:32px;height:32px;border-radius:8px;display:block;object-fit:cover}
+.pickgrid .big .e img,.pickgrid .big .e .mono,.pickgrid .match .e img,.pickgrid .match .e .mono{width:56px;height:56px;border-radius:14px}
+.pickgrid .e .mono{display:grid;place-items:center;background:var(--fg);color:var(--bg);font:600 16px/1 var(--body)}
+.pickgrid .big .e .mono,.pickgrid .match .e .mono{font-size:28px}
+.tm{font-size:12px;color:var(--muted);margin:0}
+#groups{display:contents}
+.item+.item{border-top:1px dashed var(--rule);padding-top:16px}
+.item-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.item-h h3{font-family:var(--display);font-weight:500;font-size:22px;margin:0;overflow-wrap:anywhere}
+.item-h .link{font-size:14px;flex:none}
+.each{display:flex;flex-direction:column;gap:8px;font-variant-numeric:tabular-nums}
+.each-h{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.each-h b{font:500 22px/1.2 var(--display)}
+.bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden}
+.bar i{display:block;min-width:2px;background:var(--muted)}
+.bar i:first-child{background:var(--accent)}
+.bar i:nth-child(3){opacity:.75}.bar i:nth-child(4){opacity:.55}.bar i:nth-child(5){opacity:.4}.bar i:nth-child(n+6){opacity:.3}
+.each ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted)}
+.each li:first-child{color:var(--accent)}
+.months{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.months ol{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:4px;height:88px}
+.months li{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font:400 11px/14px var(--mono);color:var(--muted)}
+.months li i{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--accent);opacity:.55}
+.months li.best i{opacity:1}
+.months li.lean i{opacity:.3}
+.months li.next{border-left:1px dashed var(--rule)}
+.months li.neg i{background:var(--loss)}
+.months dl{font-size:14px}
+.src{font-size:14px;color:var(--muted)}
+.src summary{cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.src ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.src p{margin:8px 0 0}
+.facts{font-size:14px;margin-top:-8px}.src .facts{margin-top:8px;color:var(--fg)}
+ul.pay .amt{text-align:right;white-space:nowrap}
+.fields label.f{justify-content:flex-end}
+.fields .wide{grid-column:span 2}
+@media (max-width:480px){.fields .wide{grid-column:1/-1}}
+input[type=date]:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.pickgrid button{min-width:0;overflow-wrap:break-word;hyphens:auto;text-align:center}
+@media (max-width:420px){.pickgrid{gap:6px}.pickgrid button{padding-inline:2px;font-size:11px}.pickgrid .big{padding-inline:20px;font-size:12px}}
+.range b{white-space:nowrap}@media (max-width:340px){.range b{font-size:13px}}.range.long b{font-size:13px}.range.xlong b{font-size:11px}</style>
+<div class="wrap">
+<header class="top"><a href="https://openorigin.sh">OpenOrigin</a><span aria-hidden="true">/</span><a href="https://yearyield.dev">YearYield</a><span aria-hidden="true">/</span><b>WageCalc</b></header>
+<div class="grid">
+<div class="left">
+<div class="head">
+<p class="pill">Labor calculator</p>
+<h1><span id="h-pre">What will my work bring in</span> <button type="button" class="yr" id="yr" aria-describedby="yr-tip">this year</button>?</h1>
+<div class="seg" role="group" aria-label="Past or Forecast" id="faceSeg"><button type="button" data-face="results">Past</button><button type="button" data-face="forward">Forecast</button></div>
+<p class="hint" id="yr-tip">Tap the year to switch between last, this and next. Forecast is the plan, Past is what happened, as in the Magnitude app. Each keeps its own numbers.</p>
+<p class="example" id="last-note" hidden>Past: put in what actually happened, so the plan has something to stand beside.</p>
+<p class="line">Put in the job you have, by the hour, the day or the piece, then the next one, and see the year and what an hour really pays, with fewer weeks beside it, the gaps between jobs, and your paydays.</p>
+<p class="example" id="example-note"><span id="ex-desc"></span> <button type="button" class="link" id="clear">Start with your own work</button></p>
+<details class="src" id="demo-src" hidden><summary>Where the demo's numbers come from</summary><div id="demo-src-list"></div></details>
+<p class="example" id="shared-note" hidden>Opened from a shared link. Change anything to keep these numbers in this browser.</p>
+<p class="example" id="own-note" hidden>Your own numbers, kept in this browser.</p>
+</div>
+<form id="calc" novalidate>
+<div class="modebar">
+<div class="seg" role="group" aria-label="How much to fill in"><button type="button" data-mode="easy">Easy</button><button type="button" data-mode="advanced">Advanced</button></div>
+<p class="hint" id="easy-hint">Just what the number needs. Advanced adds a second job, overtime rules, days lost to weather, housing, and when you're paid.</p>
+</div>
+<div id="groups"></div>
+</form>
+</div>
+<div class="right">
+<div class="picks"><div class="picks-h"><p class="k" id="picks-k">Pick your work</p><span class="hacts"><button type="button" class="link" id="show-example" hidden>Demo</button><button type="button" class="link" id="pick-toggle"></button></span></div><div class="pickgrid" id="picks" role="group" aria-labelledby="picks-k"></div><div class="qwrap" id="qwrap" hidden><input type="text" class="pickq" id="pick-q" placeholder="Search kinds of work" aria-label="Search kinds of work" autocomplete="off" enterkeyhint="done"><button type="button" class="qyes" id="pick-yes" hidden>Yes</button></div></div>
+<div class="side">
+<aside class="answer" aria-live="polite">
+<div class="seg ytabs" id="ytabs" aria-label="Year" hidden></div>
+<div>
+<p class="k" id="net-label">Net for the year</p>
+<p class="big" id="net">$0</p>
+</div>
+<dl id="vs" hidden></dl>
+<dl id="sums"></dl>
+<dl id="facts" class="facts" hidden></dl>
+<details class="src" id="steps" hidden><summary id="steps-k"></summary><dl class="facts" id="steps-list"></dl></details>
+<div id="each" hidden></div>
+<div id="range-box" hidden>
+<p class="k">If work runs short</p>
+<div class="range" id="range" style="margin-top:8px"></div>
+<label class="check" style="margin-top:16px"><input type="checkbox" id="countLow"><span>Count the year with fewer weeks</span></label>
+</div>
+<div>
+<p class="k">When the money arrives</p>
+<ul class="pay" id="pay" style="margin-top:8px"></ul>
+<div id="bymonth" hidden></div>
+</div>
+<div class="acts2">
+<button type="button" class="ask" id="ask">Ask my agent</button>
+<button type="button" class="ask2" id="share">Share with partner</button>
+<p class="hint" id="share-status" role="status" hidden></p>
+</div>
+<p class="hint" id="privacy">Everything stays in this browser unless you email it to yourself.</p>
+</aside>
+</div>
+</div>
+<dialog class="agent notice" id="privacy-notice" aria-labelledby="privacy-t"><div>
+<div class="agent-head"><h2 id="privacy-t"><span id="privacy-t-us">Privacy</span></h2><button type="button" class="agent-close" aria-label="Close">×</button></div>
+<div id="privacy-us"><p>What you type stays in this browser. We have no account to sign up for, no copy of your numbers and no way to see them.</p><p>Share with partner puts the numbers in the link itself, after the #, a part browsers never send to a server.</p><p>To show the page, your browser gets its fonts from Google. Your numbers are kept in this browser until you clear them.</p></div>
+</div></dialog>
+<dialog class="agent" id="agent" aria-labelledby="agent-t"><div>
+<div class="agent-head"><h2 id="agent-t">Ask your agent about this estimate</h2><button type="button" class="agent-close" aria-label="Close">×</button></div>
+<p class="hint">Copy this into your AI. It holds your numbers, so it can check them with you. Nothing is sent: you paste it yourself.</p>
+<pre id="agent-text"></pre>
+<div class="row"><span class="hint" id="agent-status" role="status"></span><button type="button" class="ask" id="agent-copy">Copy</button></div>
+</div></dialog>
+</div>
+<div class="lensbay" id="lens-phone" hidden><span class="lensphone"><video id="lens-video" muted loop playsinline preload="none" aria-hidden="true"></video><img src="laborer-lens-frame.png" alt="" aria-hidden="true"></span>
+<div class="lenssay"><h2 id="lens-h">Every check knows where to go</h2><p id="lens-p">Magnitude Path divides all of your income the moment it lands, at the bank you already use.</p><a class="ask" id="lens-go" href="https://magnitude.money/path">See Magnitude Path</a></div></div>
+<footer class="foot"><span><a href="https://openorigin.sh">OpenOrigin</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 license</a> · © 2026 · Made by <a href="https://inc.magnitude.money">Magnitude</a> · <a href="#privacy" id="privacy-link">Privacy</a></span><span class="lens"><span><span id="lens-w">Works with</span> <a href="https://magnitude.money/path">Magnitude.money/path</a></span><button type="button" class="lsw" id="lens-sw" role="switch" aria-checked="false" aria-label="Show the Magnitude app"><span></span></button></span></footer>
+</div>
+<script>
+window.YY_I18N={};
+</script>
+<script>
+(function(){
+var MOD={};
+MOD["yearyield-math.js"]=(function(){
+function n(v) { v = +v; return isFinite(v) ? v : 0; }
+function r2(v) { return Math.sign(v) * Math.round(Math.abs(v) * 100 + 1e-9) / 100; }
+function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
+function pct(v) { return clamp(n(v), 0, 100) / 100; }
+function sum(list) { return list.reduce(function (a, b) { return a + b; }, 0); }
+function factor(swing, scenario) {
+  const w = clamp(n(swing), 0, 50) / 100;
+  return scenario === "low" ? 1 - w : scenario === "high" ? 1 + w : 1;
+}
+function swings(swing) { return clamp(n(swing), 0, 50) > 0; }
+function entryNet(amount, deductions, floor) {
+  let left = amount;
+  for (const name in deductions) {
+    const v = n(deductions[name]);
+    if (v > 0) left -= /%$/.test(name) ? amount * v / 100 : v;
+  }
+  return floor ? Math.max(left, 0) : left;
+}
+function two(x) { return (x < 10 ? "0" : "") + x; }
+function iso(y, m, d) {
+  const over = Math.floor((m - 1) / 12); y += over; m -= over * 12;
+  return y + "-" + two(m) + "-" + two(Math.min(d, daysIn(y, m)));
+}
+function daysIn(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function utc(d) { return new Date(d + "T00:00:00Z"); }
+function addDays(d, k) { k = clamp(n(k), -1500, 1500); const x = utc(d); x.setUTCDate(x.getUTCDate() + Math.round(k)); return x.toISOString().slice(0, 10); }
+function daysBetween(a, b) { return Math.round((utc(b) - utc(a)) / 864e5); }
+function weekday(d) { return utc(d).getUTCDay(); }
+function nextWeekday(d, day) { return addDays(d, (n(day) - weekday(d) + 7) % 7); }
+function isDate(d) { return typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(utc(d)); }
+function inStretch(m, from, to) {
+  from = clamp(Math.round(n(from)), 0, 12); to = clamp(Math.round(n(to)), 0, 12);
+  if (!from || !to) return false;
+  return from <= to ? m >= from && m <= to : m >= from || m <= to;
+}
+const YEAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+function slowMonths(from, to, cut) {
+  return YEAR.map(function (m) { return inStretch(m, from, to) ? 1 - pct(cut) : 1; });
+}
+function busyMonths(from, to, share) {
+  const inside = YEAR.filter(function (m) { return inStretch(m, from, to); }).length, p = pct(share);
+  if (!inside || inside === 12 || !p) return YEAR.map(function () { return 1 / 12; });
+  return YEAR.map(function (m) { return inStretch(m, from, to) ? p / inside : (1 - p) / (12 - inside); });
+}
+function openMonths(from, to) {
+  const inside = YEAR.filter(function (m) { return inStretch(m, from, to); }).length;
+  return YEAR.map(function (m) { return !inside ? 1 / 12 : inStretch(m, from, to) ? 1 / inside : 0; });
+}
+function ledger(year) {
+  const by = {};
+  return {
+    add: function (d, a) { if (a && /^\d{4}-\d\d/.test(d)) { const k = d.slice(0, 7); by[k] = (by[k] || 0) + a; } },
+    list: function () {
+      const keys = Object.keys(by).sort();
+      if (!keys.length) return [];
+      const first = keys[0] < year + "-01" ? keys[0] : year + "-01", last = keys[keys.length - 1] > year + "-12" ? keys[keys.length - 1] : year + "-12";
+      const out = [];
+      for (let y = +first.slice(0, 4), m = +first.slice(5); ; m++) {
+        if (m > 12) { m = 1; y++; }
+        const k = y + "-" + two(m);
+        out.push({ ym: k, a: r2(by[k] || 0) });
+        if (k >= last || out.length >= 60) break;
+      }
+      return out;
+    },
+  };
+}
+const EXTRA_PAYS = {
+  US: { months: 0, dates: [] },
+  BR: { months: 1, dates: [[11, 30, 0.5], [12, 20, 0.5]] },
+  ES: { months: 2, dates: [[6, 30, 0.5], [12, 20, 0.5]] },
+};
+function outs(list) {
+  return list.filter(function (x) { return x[1] > 0; }).map(function (x) { return Object.assign({ k: "out", label: x[0], v: x[1] }, x[2]); });
+}
+function spread(from, to, k) {
+  const days = Math.max(daysBetween(from, to), 0) + 1, out = [];
+  for (let i = 0; i < k; i++) out.push(addDays(from, Math.floor((i + .5) * days / k)));
+  return out;
+}
+function monthEnd(y, m) { return iso(y, m, 31); }
+function paydays(first, step, y) {
+  const out = [];
+  for (let d = first; d <= y + "-12-31"; d = addDays(d, step)) if (d >= y + "-01-01") out.push(d);
+  return out;
+}
+function extraPays(region, year, total) {
+  const dates = (EXTRA_PAYS[region] || EXTRA_PAYS.US).dates;
+  if (!(total > 0)) return [];
+  if (!dates.length) return [{ d: iso(year, 12, 20), a: r2(total) }];
+  return dates.map(function (x) { return { d: iso(year, x[0], x[1]), a: r2(total * x[2]) }; });
+}
+function paychecks(L, total, every, y, firstPay, weights) {
+  let dates;
+  if (every === "monthly") dates = YEAR.map(function (m) { return monthEnd(y, m); });
+  else if (every === "twice") dates = [].concat.apply([], YEAR.map(function (m) { return [iso(y, m, 15), monthEnd(y, m)]; }));
+  else {
+    const step = every === "biweekly" ? 14 : 7, start = isDate(firstPay) ? firstPay : nextWeekday(iso(y, 1, every === "biweekly" ? 8 : 2), 5);
+    dates = paydays(start.slice(0, 4) === String(y) ? start : nextWeekday(iso(y, 1, 2), 5), step, y);
+  }
+  const per = dates.map(function (d) { return weights ? weights[+d.slice(5, 7) - 1] : 1; }), all = sum(per) || 1;
+  dates.forEach(function (d, i) { L.add(d, total * per[i] / all); });
+  return { n: dates.length, dates: dates, each: dates.length ? total / dates.length : 0, first: dates.length ? { d: dates[0], a: total * per[0] / all } : null };
+}
+const PAYCHECK = { weekly: "Paycheck, each week", biweekly: "Paycheck, every two weeks", twice: "Paycheck, twice a month", monthly: "Paycheck, each month", daily: "Pay, each day you work" };
+const TAX_DATES = {
+  US: [[4, 15, 0], [6, 15, 0], [9, 15, 0], [1, 15, 1]],
+  };
+function overtimeRule(region, year) {
+  if (region === "MX") return { after: Math.max(48 - 2 * Math.max(year - 2026, 0), 40), times: 2 };
+  if (region === "BR") return { after: year <= 2026 ? 44 : year === 2027 ? 42 : 40, times: 1.5 };
+  return { after: 40, times: region === "ES" ? 1 : 1.5 };
+}
+function overtimeHours(days, hours, r, region) {
+  days = Math.max(n(days), 0); hours = Math.max(n(hours), 0);
+  const all = days * hours, rule = (region || "US") === "US" && r.otRule || "week", limit = rule === "california" || rule === "eighty" ? 40 : n(r.otAfter) > 0 ? n(r.otAfter) : Infinity;
+  let half = 0, double = 0, seventh = 0;
+  if (rule === "california") { seventh = clamp(days - 6, 0, 1); double = days * Math.max(hours - 12, 0) + seventh * clamp(hours - 8, 0, 4); half = days * clamp(hours - 8, 0, 4) - seventh * clamp(hours - 8, 0, 4) + seventh * Math.min(hours, 8); }
+  else if (rule === "eighty") half = days * Math.max(hours - 8, 0);
+  else if (rule === "day" && n(r.otDay) > 0) half = days * Math.max(hours - n(r.otDay), 0);
+  half += Math.max(all - half - double - limit, 0);
+  return { regular: all - half - double, half: half, double: double, all: all };
+}
+function bankHoliday(d, region) {
+  const md = d.slice(5);
+  if (md === "01-01" || (region !== "US" && md === "05-01") || (region === "ES" && md === "11-01")) return true;
+  if (region === "BR" && (md === "11-02" || md === "09-07" || md === "10-12" || md === "12-25" || md === "04-21")) return true;
+  return region === "MX" && d === nextWeekday(d.slice(0, 5) + "02-01", 1);
+}
+function workingDay(region, y, m, k) {
+  let d = k > 0 ? iso(y, m, 1) : monthEnd(y, m), left = Math.abs(k);
+  for (;;) { const w = weekday(d); if (w !== 0 && w !== 6 && !bankHoliday(d, region) && --left === 0) return d; d = addDays(d, k > 0 ? 1 : -1); }
+}
+return {n,r2,clamp,pct,sum,factor,swings,entryNet,iso,daysIn,addDays,daysBetween,weekday,nextWeekday,isDate,inStretch,YEAR,slowMonths,busyMonths,openMonths,ledger,EXTRA_PAYS,outs,spread,monthEnd,paydays,extraPays,paychecks,PAYCHECK,TAX_DATES,overtimeRule,overtimeHours,bankHoliday,workingDay};
+})();
+MOD["yearyield-kit.js"]=(function(){
+const LOCAL = { US: 1};
+function nice(v) { if (!(v > 0)) return 0; const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(Math.round(v / p) * p * 100) / 100; }
+function ex(usd, region) { return nice(usd * (LOCAL[region] || 1)); }
+function num(p, label, o) { return Object.assign({ p: p, label: label }, o); }
+function cash(p, label, o) { return Object.assign({ p: p, label: function (s, c) { return c.T(label, { c: c.sym() }); } }, o); }
+function whole(p, label, o) { return Object.assign({ p: p, label: label, step: 1, whole: true }, o); }
+function percent(p, label, o) { return Object.assign({ p: p, label: label, max: 100, placeholder: "0" }, o); }
+const ADV = { adv: true };
+function adv(f) { return Object.assign({ adv: true }, f); }
+function swing(label) { return adv(whole("swing", label, { max: 50, step: 5, placeholder: "0" })); }
+function stretch(a, b, c, labels) {
+  const on = function (s) { return s[a] > 0; };
+  return { adv: true, fields: [{ p: a, type: "month", label: labels[0] }, { p: b, type: "month", label: "to", show: on }].concat(c ? [percent(c, labels[1], { step: 5, whole: true, show: on })] : []) };
+}
+function picksOf(rows) { return rows.map(function (r) { return { key: r[0], icon: r[1], word: r[2], alias: r[3] }; }); }
+function headline(will, did, bares) {
+  const bare = function (t) { return t.replace("{x} ", "").replace(" {x}", ""); };
+  return function (name, pick, face, c) {
+    const past = face === "results", key = past ? did : will, typed = name.charAt(0).toLowerCase() + name.slice(1);
+    return { key: key, bare: bares ? bares[past ? 1 : 0] : bare(key), word: pick ? (c.lang === "en" ? pick.word : pick.keep ? c.T(pick.key) : c.word(pick.key)) : typed };
+  };
+}
+function segment(p, label, options, o) { return Object.assign({ seg: p, label: label, opts: function (s, c) { return options.map(function (x) { return [x[0], c.T(x[1])]; }); } }, o); }
+function choose(p, label, options, o) { return Object.assign({ p: p, type: "select", label: label, opts: function (s, c) { return options.map(function (x) { return [x[0], c.T(x[1])]; }); } }, o); }
+const EVERY = [["weekly", "Every week"], ["biweekly", "Every 2 weeks"], ["twice", "Twice a month"], ["monthly", "Once a month"]];
+const OVERTIME = { otRule: "week", otDay: 8 };
+function overtime(eighty) {
+  const here = function (c) { return c.region() === "US"; }, hint = function (rule, text) { return { hint: text, adv: true, show: function (s, c, it) { return here(c) && (it || s).otRule === rule; } }; };
+  return [{ adv: true, show: function (s, c) { return here(c); }, fields: [
+      choose("otRule", "How overtime is counted", [["week", "By the week"], ["day", "By the day too"], ["california", "California's rule"]].concat(eighty ? [["eighty", "8 and 80, in a hospital"]] : []), { wide: true }),
+      num("otDay", "Overtime after (hours a day)", { max: 24, show: function (s, c, it) { return (it || s).otRule === "day"; } })] },
+    hint("california", "Time and a half past 8 hours in a day, past 40 in a week, and on a seventh day in a row. Double past 12 hours, and past 8 on that seventh day."),
+    hint("day", "Some states count the day as well as the week: Alaska past 8 hours, Colorado past 12."),
+    hint("eighty", "Time and a half past 8 hours in a day or 80 in two weeks, whichever comes to more hours. It has to be agreed before the work is done.")];
+}
+function privacyNotice(more) {
+  return "<p>What you type stays in this browser. We have no account to sign up for, no copy of your numbers and no way to see them.</p><p>Share with partner puts the numbers in the link itself, after the #, a part browsers never send to a server." +  "</p><p>To show the page, your browser gets its fonts from Google. " + (more ? more + " " : "") + "Your " +  "numbers are kept in this browser until you clear them.</p>";
+}
+return {nice,ex,num,cash,whole,percent,ADV,adv,swing,stretch,picksOf,headline,segment,choose,EVERY,OVERTIME,overtime,privacyNotice};
+})();
+MOD["laborer-math.js"]=(function(){
+var { n, pct, monthEnd, factor, swings, isDate, iso, addDays, nextWeekday, ledger, outs, sum, clamp, extraPays, daysBetween, overtimeHours }=MOD["yearyield-math.js"];
+function week(s, j, region) {
+  const times = n(s.otTimes) || 1;
+  if (j.by === "hour") {
+    const days = clamp(n(j.days) || 5, 0, 7), o = overtimeHours(days, n(j.hours) / days, s, region);
+    return { pay: (o.regular + o.half * times + o.double * 2) * n(j.rate), hours: n(j.hours), over: o.half, double: o.double };
+  }
+  if (j.by === "month") return { pay: n(j.rate) * 12 / 52, hours: n(j.days) * n(j.dayHours), over: 0 };
+  const days = n(j.days), per = j.by === "piece" ? n(j.rate) * n(j.pieces) : n(j.rate);
+  const o = s.otAll ? overtimeHours(days, j.dayHours, s, region) : { half: 0, double: 0, all: 0 }, average = o.all > 0 ? per * days / o.all : 0;
+  return { pay: per * days + average * (o.half * (times - 1) + o.double), hours: days * n(j.dayHours), over: o.half, double: o.double };
+}
+function compute(s, opt) {
+  const o = opt || {}, y = o.year || new Date().getFullYear(), region = o.region || "US", f = factor(s.swing, o.scenario), kept = 1 - pct(s.lost);
+  const L = ledger(y), jobs = [], pay = [], step = s.every === "biweekly" ? 14 : 7;
+  let cursor = iso(y, 1, 1), firstPay = null;
+  (s.jobs || []).forEach(function (j) {
+    const w = week(s, j, region), weeks = clamp(n(j.weeks), 0, 53) * f, start = isDate(j.start) ? j.start : cursor, got = w.pay * kept * weeks;
+    const whole = Math.floor(weeks), part = weeks - whole;
+    let held = 0;
+    if (s.every === "monthly") for (let i = 0; i < whole + (part > 0 ? 1 : 0); i++) {
+      const end = addDays(start, i * 7 + 3), d = monthEnd(+end.slice(0, 4), +end.slice(5, 7)), a = w.pay * kept * (i < whole ? 1 : part);
+      L.add(d, a); if (a > 0) { if (!firstPay) firstPay = { d: d, a: 0 }; if (firstPay.d === d) firstPay.a += a; }
+    }
+    else
+    for (let i = 0; i < whole + (part > 0 ? 1 : 0); i++) {
+      held += w.pay * kept * (i < whole ? 1 : part);
+      if (step === 14 && i % 2 === 0 && i < whole + (part > 0 ? 1 : 0) - 1) continue;
+      const d = s.every === "daily" ? addDays(start, i * 7) : nextWeekday(addDays(start, i * 7 + 7), 5);
+      L.add(d, held); if (held > 0 && (!firstPay || d < firstPay.d)) firstPay = { d: d, a: held }; held = 0;
+    }
+    if (got > 0) jobs.push({ name: j.name, a: got, hours: w.hours * kept * weeks, over: w.over * kept * weeks, double: (w.double || 0) * kept * weeks, weeks: weeks, start: start, end: addDays(start, Math.max(Math.round(weeks * 7) - 1, 0)), week: w.pay });
+    cursor = addDays(start, Math.round(clamp(n(j.weeks), 0, 53) * 7));
+  });
+  const wages = sum(jobs.map(function (j) { return j.a; })), hours = sum(jobs.map(function (j) { return j.hours; })), weeks = sum(jobs.map(function (j) { return j.weeks; })), over = sum(jobs.map(function (j) { return j.over; })), double = sum(jobs.map(function (j) { return j.double; }));
+  const extra = wages / 12 * n(s.extraMonths), travel = n(s.travel) * weeks, housing = n(s.housing) * weeks, gross = wages + extra, net = gross - n(s.tools) - travel - housing;
+  const rows = jobs.length > 1 ? jobs.map(function (j, i) { return { k: "in", label: j.name ? "{job}" : "Job {n}", vars: { job: j.name, n: i + 1 }, v: j.a }; }) : [{ k: "in", label: "Pay for the year", v: wages }];
+  if (extra > 0) rows.push({ k: "in", label: "Extra pays", v: extra });
+  rows.push.apply(rows, outs([["Tools and boots", n(s.tools)], ["Travel", travel], ["Housing at the job", housing]]));
+  if (hours > 0) {
+    rows.push({ k: "fact", label: "Hourly average", v: net / hours, fmt: "cents" });
+    rows.push({ k: "fact", label: "Hours for the year", v: hours, fmt: "count" });
+    if (over > 0) rows.push({ k: "fact", label: "Of them overtime", v: over, fmt: "count" });
+    if (double > 0) rows.push({ k: "fact", label: "Of them at double pay", v: double, fmt: "count" });
+  }
+  if (weeks > 0) rows.push({ k: "fact", label: "Weeks with work", v: weeks, fmt: "count", dp: weeks % 1 ? 1 : 0 });
+  if (firstPay && gross > 0) {
+    pay.push({ label: s.every === "daily" ? "First pay" : "First payday", d: firstPay.d, a: firstPay.a });
+    jobs.forEach(function (j, i) { pay.push({ label: j.name ? "{job}, a normal week" : "A normal week", vars: { job: j.name }, hint: "{a} to {b}", dates: { a: j.start, b: j.end }, a: j.week }); });
+    jobs.slice(1).forEach(function (j, i) { const gap = daysBetween(jobs[i].end, j.start) - 1; if (gap >= 7) pay.push({ label: "Gap before {job}", vars: { job: j.name || String(i + 2) }, hint: "{n} weeks with no pay", a: 0, note: true }); if (gap >= 7) pay[pay.length - 1].vars.n = Math.round(gap / 7); });
+    extraPays(region, y, extra).forEach(function (x) { L.add(x.d, x.a); pay.push({ label: "Extra pay", d: x.d, a: x.a }); });
+  }
+  const one = jobs[0];
+  return { net: net, gross: gross, rows: rows, pay: pay, months: L.list(), swings: swings(s.swing) && wages > 0, hours: hours, hourly: hours > 0 ? net / hours : 0,
+    each: one && weeks > 0 && net > 0 ? { label: "A typical week of work", total: wages / weeks, parts: [{ label: "You", v: (wages - n(s.tools)) / weeks - n(s.travel) - n(s.housing) }, { label: "Travel", v: n(s.travel) }, { label: "Housing", v: n(s.housing) }, { label: "Tools", v: n(s.tools) / weeks }] } : null };
+}
+return {week,compute};
+})();
+MOD["laborer-industry.js"]=(function(){
+var { overtimeRule }=MOD["yearyield-math.js"];
+var { ex, num, cash, whole, percent, adv, swing, picksOf, headline, segment, choose, OVERTIME, overtime, privacyNotice }=MOD["yearyield-kit.js"];
+const CITED = {
+  "us.laborer.freight.hourly": ["Median pay an hour", 19.35], "us.commute.miles": ["Miles to work, one way, by car", 13.56], "us.commute.permile": ["Fuel, repairs and tires, cents a mile", 29], "us.laborer.farm.hourly": ["Median pay an hour", 17.15], "us.laborer.warehouse.hours": ["Hours a week in a warehouse, on average", 38.5], "us.laborer.farm.hours": ["Hours a week of crop work, on average", 43], "us.laborer.farm.weeks": ["Weeks of farm work a year, on average", 37], "us.laborer.construction.hourly": ["Median pay an hour", 22.66], "us.laborer.packer.hourly": ["Median pay an hour", 17.44], "us.laborer.stocker.hourly": ["Median pay an hour", 17.95], "us.laborer.factory.hourly": ["Median pay an hour", 21.47],
+  "us.services.landscaper.hourly": ["Median pay an hour", 18.82], "us.services.janitor.hourly": ["Median pay an hour", 17.71], "us.laborer.piece.apple": ["Piece rate for a bin of apples, Washington", 30.05],
+  };
+const PICKS = [["Warehouse", "📦", "warehouse", ["freight", "almacen", "bodega", "armazem", "galpao", "fulfillment"]], ["Farm work", "🌾", "farm", ["field", "campo", "jornalero", "lavoura", "rancho", "peon"]], ["Harvest", "🍓", "harvest", ["picking", "cosecha", "pizca", "vendimia", "aceituna", "colheita", "safra"]], ["Moving", "🚚", "moving", ["movers", "mudanza", "mudanca"]],
+  ["Day labor", "🦺", "day-labor", ["temp", "jornal", "diarista", "bico", "chamba"]], ["Construction site", "👷", "construction site", ["helper", "ayudante", "peon", "servente", "ajudante"]], ["Factory", "🏭", "factory", ["assembly", "maquila", "fabrica", "operario", "manufacturing"]], ["Landscaping", "🌳", "landscaping", ["jardineria", "jardinagem", "grounds"]],
+  ["Packing house", "🍎", "packing house", ["packer", "empaque", "envasado", "embalagem"]], ["Stocking shelves", "🛒", "stocking", ["supermarket", "reponedor", "acomodador", "repositor"]], ["Cleaning crew", "🧹", "cleaning", ["janitor", "limpieza", "limpeza", "intendencia"]], ["Loading dock", "🏗️", "loading dock", ["estibador", "carga", "cargador", "docas", "estiva"]],
+  ["Road work", "🚧", "road", ["paving", "carretera", "obra vial", "estrada"]], ["Demolition", "🔨", "demolition", ["demolicion", "demolicao"]], ["Event setup", "🎪", "event", ["stagehand", "montaje", "montagem"]], ["Recycling", "♻️", "recycling", ["reciclaje", "reciclagem", "waste", "catador"]]];
+const HOUR = { Warehouse: ["us.laborer.freight.hourly", 19.35, 38.5], "Farm work": ["us.laborer.farm.hourly", 17.15, 43], Harvest: ["us.laborer.piece.apple", 30.05, 54], Moving: ["us.laborer.freight.hourly", 19.35, 38], "Day labor": ["us.laborer.construction.hourly", 22.66, 32], "Construction site": ["us.laborer.construction.hourly", 22.66, 40], Factory: ["us.laborer.factory.hourly", 21.47, 42], Landscaping: ["us.services.landscaper.hourly", 18.82, 42],
+  "Packing house": ["us.laborer.packer.hourly", 17.44, 44], "Stocking shelves": ["us.laborer.stocker.hourly", 17.95, 34], "Cleaning crew": ["us.services.janitor.hourly", 17.71, 36], "Loading dock": ["us.laborer.freight.hourly", 19.35, 44], "Road work": ["us.laborer.construction.hourly", 22.66, 46], Demolition: ["us.laborer.construction.hourly", 22.66, 42], "Event setup": ["us.laborer.freight.hourly", 19.35, 30], Recycling: ["us.laborer.freight.hourly", 19.35, 40] };
+const MONTHLY = { Warehouse: ["warehouse", 2019], "Farm work": ["farm", 1820], Harvest: ["coffee", 1730], Moving: ["mover", 1817], "Construction site": ["construction", 1807], Factory: ["factory", 2030], "Packing house": ["packer", 1804], "Stocking shelves": ["stocker", 1852], "Loading dock": ["trucks", 1884] };
+const LEGAL = {};
+const EXTRA = { US: 0};
+function job(name) { return { name: name || "", by: "hour", rate: 0, hours: 0, days: 0, pieces: 0, dayHours: 0, weeks: 0, start: "" }; }
+function blank(region, year) { const r = overtimeRule(region, year || new Date().getFullYear()), b = Object.assign({ otAll: false }, OVERTIME, { jobs: [job("")], otAfter: r.after, otTimes: r.times, lost: 0, swing: 0, countLow: false, tools: 0, travel: 0, housing: 0, extraMonths: EXTRA[region] || 0, every: region === "BR" || region === "ES" ? "monthly" : "weekly" }); if (region !== "US") b.jobs[0].by = region === "MX" ? "day" : "month"; return b; }
+function example(region, key, y, T) {
+  const k = HOUR[key] ? key : region === "US" ? "Warehouse" : region === "ES" ? "Harvest" : "Construction site", x = HOUR[k], us = region === "US", b = blank(region, y), seasonal = k === "Harvest" || k === "Farm work" && !us || k === "Packing house", j = Object.assign(job(T(k)), { start: y + "-01-05", weeks: 50 });
+  let src = [];
+  if (us) { if (k === "Harvest") Object.assign(j, { by: "piece", rate: 30.05, pieces: 6, days: 6, dayHours: 9 }); else Object.assign(j, { by: "hour", rate: x[1], hours: x[2] }); src = [x[0]].concat(k === "Warehouse" ? ["us.laborer.warehouse.hours"] : []);
+    if (k === "Farm work") { Object.assign(j, { start: y + "-03-09", weeks: 37 }); b.otAfter = 0; src.push("us.laborer.farm.hours", "us.laborer.farm.weeks"); } }
+  else if (region === "MX") { const c = region.toLowerCase() + "." + (LEGAL.MX[k] || LEGAL.MX.any); Object.assign(j, { by: "day", rate: CITED[c][1], days: 6, dayHours: 8 }); src = [c]; }
+  else if (region === "BR") { const c = MONTHLY[k] || ["warehouse", 2019]; Object.assign(j, { by: "month", rate: c[1], days: 5.5, dayHours: 8, weeks: 52 }); src = [k === "Cleaning crew" ? LEGAL.BR.clean : region.toLowerCase() + ".laborer." + c[0] + ".monthly"]; if (k === "Cleaning crew") j.rate = 1772; }
+  else if (seasonal) { Object.assign(j, { by: "day", rate: 67.88, days: 5, dayHours: 6.5 }); src = [LEGAL.ES.olive]; }
+  else { Object.assign(j, { by: "month", rate: 1221, days: 5, dayHours: 8, weeks: 52 }); src = [LEGAL.ES.any]; }
+  if (us) src.push("us.commute.miles", "us.commute.permile");
+  b.jobs = [j];
+  if (seasonal) { Object.assign(j, { start: y + (region === "BR" ? "-05-04" : region === "ES" ? "-01-05" : "-06-08"), weeks: 20 });
+    b.jobs.push(us ? Object.assign(job(T("Warehouse")), { by: "hour", rate: 19.35, hours: 44, start: y + "-11-09", weeks: 7 }) : region === "ES" ? Object.assign(job(T("Packing house")), { by: "month", rate: 1221, days: 5, dayHours: 8, start: y + "-09-07", weeks: 12 }) : region === "BR" ? Object.assign(job(T("Construction site")), { by: "month", rate: 1807, days: 5.5, dayHours: 8, start: y + "-10-05", weeks: 11 }) : Object.assign(job(T("Construction site")), { by: "day", rate: 363.44, days: 6, dayHours: 8, start: y + "-11-09", weeks: 6 }));
+    if (us) src.push("us.laborer.freight.hourly"); else src.push(LEGAL[region].after); }
+  return Object.assign(b, { tools: ex(180, region), travel: us ? 39 : ex(30, region), swing: 15, lost: ["Construction site", "Farm work", "Harvest", "Landscaping", "Road work"].indexOf(k) >= 0 ? 5 : 0, extraMonths: seasonal ? 0 : EXTRA[region], _t: 1,
+    desc: seasonal ? "a harvest season, then winter work" : "{n} weeks of work", dv: { n: j.weeks }, src: src });
+}
+const industry = {
+  id: "laborer", site: "YearYield", brand: "WageCalculator", pill: "Labor calculator", lens: "laborer", demoKeeps: true, cites: true,
+  question: "What will my work bring in",
+  line: "Put in the job you have, by the hour, the day or the piece, then the next one, and see the year and what an hour really pays, with fewer weeks beside it, the gaps between jobs, and your paydays.",
+  clear: "Start with your own work",
+  easyHint: "Just what the number needs. Advanced adds a second job, overtime rules, days lost to weather, housing, and when you're paid.",
+  words: { pick: "Pick your work", share: "Share your calculator", change: "Change the work", search: "Search kinds of work", icon: "🧤",
+    range: "If work runs short", low: "Fewer weeks", high: "More weeks", countLow: "Count the year with fewer weeks", netLow: "Net with fewer weeks", payEmpty: "Add your pay and your weeks to see the paydays.",
+    ours: "Our work numbers", oursOn: "Our work numbers on YearYield", mine: "My work numbers", mineOn: "My work numbers on YearYield:" },
+  agent: { segs: true, title: "Help me work out my year's pay",
+    help: "I'm using YearYield's labor calculator and haven't filled it in yet. Ask me what work I do through the year, one job at a time: how it pays (by the hour, the day or the piece), how much, how many hours or days a week, when it starts and how many weeks it lasts. Ask what I pay for tools, travel and housing. Ask whether overtime counts by the week or by the day where I work. Then work out the year with overtime, and what an hour really pays. Finish with the numbers I should enter.",
+    verify: "I used YearYield's labor calculator. Please verify it with me: is this pay right for this work where I live, is my overtime figured by the law here, am I below any minimum wage once the piece rate is turned into an hour, and what have I missed?" },
+  privacy: privacyNotice(),
+  picks: picksOf(PICKS), top: { US: ["Warehouse", "Farm work", "Harvest", "Moving", "Day labor", "Construction site", "Factory", "Landscaping", "Packing house", "Stocking shelves", "Cleaning crew", "Loading dock"]},
+  names: ["jobs.0.name", "jobs.#.name"], headline: headline("What will my {x} work bring in", "What did my {x} work bring in"),
+  blank: blank, example: example,
+  toYear: function (s, y) { s.jobs.forEach(function (j) { if (j.start) j.start = y + j.start.slice(4); }); return s; },
+  groups: [
+    { id: "jobs", legend: "Your work", parts: [
+      { list: "jobs", min: 1, max: 6, addAdv: true, add: "Add the job after it", remove: "Remove this job", title: function (j, i, c) { return j.name || c.T("Job {n}", { n: i + 1 }); },
+        make: function (s, region, y) { const last = s.jobs[s.jobs.length - 1]; return Object.assign(job(""), { by: last ? last.by : "hour", start: "" }); },
+        parts: [
+          { fields: [{ p: "name", type: "text", pick: true, wide: true, label: "Work" }] },
+          segment("by", "How it pays", [["hour", "By the hour"], ["day", "By the day"], ["piece", "By the piece"], ["month", "By the month"]]),
+          { fields: [{ p: "rate", step: .01, label: function (s, c, it) { return c.T(it.by === "day" ? "Pay ({c} a day)" : it.by === "piece" ? "Pay ({c} a piece, box or bin)" : it.by === "month" ? "Pay before tax ({c} a month)" : "Pay ({c} an hour)", { c: c.sym() }); } },
+            num("pieces", "Pieces in a day", { show: function (s, c, it) { return it.by === "piece"; } }), num("hours", "Hours a week", { max: 100, show: function (s, c, it) { return it.by === "hour"; } }), num("days", "Days a week", { max: 7, step: .5, placeholder: "5", show: function (s, c, it) { return it.by !== "hour" || c.region() === "US" && s.otRule !== "week"; } }), num("dayHours", "Hours in a day", { max: 24, show: function (s, c, it) { return it.by !== "hour"; } }),
+            num("weeks", "Weeks it lasts", { max: 53 }), { p: "start", type: "date", label: "Starts", adv: true }] }] },
+      { hint: "Pay is before tax. Leave out the weeks you won't work: a holiday, a gap between jobs, a slow month." }] },
+    { id: "year", adv: true, legend: "The year", parts: [{ fields: [swing("Weeks of work could vary ± (%)"), percent("lost", "Days lost to rain or no call (%)"), num("otAfter", "Overtime after (hours a week)", { show: function (s, c) { return c.region() !== "US" || s.otRule !== "california"; } }), num("otTimes", "Overtime pays (times the rate)", { step: .25 }), num("extraMonths", "Extra pays in the year (in months)", { step: .5, placeholder: "0", show: function (s, c) { return c.region() !== "US"; } })] }].concat(overtime(), [
+      { p: "otAll", type: "check", label: "Overtime on day and piece pay too", show: function (s, c) { return c.region() === "US" && s.jobs.some(function (j) { return j.by === "day" || j.by === "piece"; }); } },
+      { hint: "A day's or a piece's pay covers every hour once. Past the limit you're owed the extra half of what the week's hours averaged, outside most farm work.", show: function (s, c) { return c.region() === "US" && s.jobs.some(function (j) { return j.by === "day" || j.by === "piece"; }); } },
+      { hint: "In the US overtime is time and a half after 40 hours a week. Federal law leaves most farm work out of it; some states don't.", show: function (s, c) { return c.region() === "US"; } }, { hint: "Overtime pays double, and triple past 9 hours of it in a week. The legal week goes from 48 hours in 2026 to 46 in 2027. The aguinaldo is at least 15 days' pay, by December 20.", show: function (s, c) { return c.region() === "MX"; } },
+      { hint: "Overtime pays at least half again. The legal week went from 44 hours to 42 in December 2026. The 13th salary is one more month, in two halves; the holiday bonus is a third of a month.", show: function (s, c) { return c.region() === "BR"; } }, { hint: "Overtime pays at least the normal hour; your agreement may give more. By the day in the field, the extra pays are often already in the daily rate: then put 0.", show: function (s, c) { return c.region() === "ES"; } }]) },
+    { id: "own", legend: "What you pay yourself", parts: [{ fields: [cash("travel", "Getting there ({c} a week)"), cash("tools", "Tools and boots ({c} a year)"), adv(cash("housing", "Housing at the job ({c} a week)"))] }, { hint: "Only what you pay yourself and don't get back. Housing is in Advanced." }] },
+    { id: "pays", adv: true, legend: "When it pays", parts: [segment("every", "How often you're paid", [["daily", "The same day"], ["weekly", "Every week"], ["biweekly", "Every 2 weeks"], ["monthly", "Once a month"]])] }],
+};
+return {CITED,industry};
+})();
+var n=MOD["yearyield-math.js"].n,compute=MOD["laborer-math.js"].compute,industry=MOD["laborer-industry.js"].industry,CITED=MOD["laborer-industry.js"].CITED;
+industry.start="Warehouse";
+industry.brand="WageCalculator";
+(function(){var P=industry.offer&&industry.offer.US;if(!P)return;var A=industry.picks;industry.picks=P.map(function(k){return A.filter(function(x){return x.key===k})[0]});industry.top={US:P.slice(0,12)}})();
+var SOURCES={"us.laborer.freight.hourly":{"what":"Median pay an hour","v":19.35,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.commute.miles":{"what":"Miles to work, one way, by car","v":13.56,"money":false,"percent":false,"period":"2022","source":"National Household Travel Survey","url":"https://rosap.ntl.bts.gov/view/dot/73764"},"us.commute.permile":{"what":"Fuel, repairs and tires, cents a mile","v":29,"money":false,"percent":false,"period":"2026","source":"AAA, Your Driving Costs, reported by CarPro","url":"https://www.carpro.com/blog/aaa-study-new-vehicle-ownership-is-up-to-12863-per-year"},"us.laborer.farm.hourly":{"what":"Median pay an hour","v":17.15,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.laborer.warehouse.hours":{"what":"Hours a week in a warehouse, on average","v":38.5,"money":false,"percent":false,"period":"2025 annual average","source":"BLS Current Employment Statistics, series CEU4349300007","url":"https://api.bls.gov/publicAPI/v1/timeseries/data/CEU4349300007"},"us.laborer.farm.hours":{"what":"Hours a week of crop work, on average","v":43,"money":false,"percent":false,"period":"2021-2022","source":"DOL National Agricultural Workers Survey, Report 17","url":"https://www.dol.gov/sites/dolgov/files/ETA/naws/pdfs/NAWS%20Research%20Report%2017.pdf"},"us.laborer.farm.weeks":{"what":"Weeks of farm work a year, on average","v":37,"money":false,"percent":false,"period":"2021-2022","source":"DOL National Agricultural Workers Survey, Report 17","url":"https://www.dol.gov/sites/dolgov/files/ETA/naws/pdfs/NAWS%20Research%20Report%2017.pdf"},"us.laborer.construction.hourly":{"what":"Median pay an hour","v":22.66,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.laborer.packer.hourly":{"what":"Median pay an hour","v":17.44,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.laborer.stocker.hourly":{"what":"Median pay an hour","v":17.95,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.laborer.factory.hourly":{"what":"Median pay an hour","v":21.47,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.services.landscaper.hourly":{"what":"Median pay an hour","v":18.82,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.services.janitor.hourly":{"what":"Median pay an hour","v":17.71,"money":true,"percent":false,"period":"May 2025","source":"BLS Occupational Employment and Wage Statistics, Table 1","url":"https://www.bls.gov/news.release/ocwage.t01.htm"},"us.laborer.piece.apple":{"what":"Piece rate for a bin of apples, Washington","v":30.05,"money":true,"percent":false,"period":"2026 harvest","source":"WashingtonLawHelp (Northwest Justice Project)","url":"https://www.washingtonlawhelp.org/en/h-2a-wages-department-labor-2025-adverse-effect-wage-rate-aewr-change"}};
+var IND=industry;
+var I18N=window.YY_I18N||{};
+var CURS={USD:{sym:"$",comma:false}};
+var lang="en",cur="USD",STORE=IND.id,COUNTRY_OF={USD:"US"};
+function T(k,v){var d=I18N[lang],t=(d&&d[k])||k;if(lang!=="en"&&window.__yyMissing&&!(d&&k in d))window.__yyMissing[k]=1;
+ if(v)t=t.replace(/\{(\w+)\}/g,function(m,x){return x in v?v[x]:m});return t}
+function sym(){return CURS[cur].sym.trim()}
+function region(){return COUNTRY_OF[cur]}
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function low1(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+function fold(t){return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function loc(){return lang==="en"?undefined:lang}
+function month(m,form){return new Intl.DateTimeFormat(loc(),{month:form||"long",timeZone:"UTC"}).format(new Date(Date.UTC(2026,m-1,15)))}
+var C={T:T,sym:sym,region:region,month:month,get lang(){return lang},get cur(){return cur},
+ word:function(k){var d=I18N[lang]||{};return d["~"+k]||low1(T(k))},key:function(){return keyOf(nameOf(s))},get year(){return Y0+OFF[year]},money:function(v){return money.format(v)},cents:function(v){return cents.format(v)}};
+var ALL=IND.picks,PICKS=[],MORE=[];
+function pickOf(key){return ALL.filter(function(x){return x.key===key})[0]}
+function setPicks(){var top=IND.top[region()]||IND.top.US;PICKS=top.map(pickOf);MORE=ALL.filter(function(x){return top.indexOf(x.key)<0})}
+setPicks();
+var moreOpen=false,gridOpen=false,chosenKey=null;
+function get(o,p){return p.split(".").reduce(function(a,k){return a==null?undefined:a[k]},o)}
+function put(o,p,v){var ks=p.split("."),last=ks.pop(),t=get(o,ks.join("."))||(ks.length?null:o);if(!ks.length)t=o;if(t)t[last]=v}
+var NAME=IND.names[0];
+function nameOf(st){return IND.multi?"":get(st,NAME)||""}
+function named(x,low){return x.key.toLowerCase()===low||T(x.key).toLowerCase()===low}
+function keyOf(name){var low=String(name||"").trim().toLowerCase();if(!low)return null;
+ var c=ALL.filter(function(x){return named(x,low)||Object.keys(I18N).some(function(l){return (I18N[l][x.key]||"").toLowerCase()===low})})[0];return c?c.key:null}
+function names(x){return [x.key].concat(Object.keys(I18N).map(function(l){return I18N[l][x.key]}),x.alias||[]).filter(Boolean).map(fold)}
+var BF="1idYDusQTgEeVBnBXcj";
+function icon(x){if(!x.site)return '<span class="e" aria-hidden="true">'+x.icon+'</span>';
+ return '<span class="e" aria-hidden="true"><img src="https://cdn.brandfetch.io/'+x.site+'/w/128/h/128/icon?c='+BF+'" alt="" onerror="this.outerHTML=\'<span class=&quot;mono&quot;>'+esc(x.key.charAt(0))+'</span>\'"></span>'}
+var YEARS=["this","next","last"],Y0=new Date().getFullYear(),OFF={last:-1,"this":0,next:1};
+function blank(){return IND.blank(region(),Y0)}
+function example(key){return IND.example(region(),key||IND.start||null,Y0,T)}
+var EXAMPLE=example(null),KEY=STORE+":estimate";
+var s=clone(EXAMPLE),isExample=true,year="this",face="forward",book={};
+function K(y,f){return (f||face)==="results"?y+":results":y}
+function thisFace(){var f=book[K("this","forward")],r=book[K("this","results")];return !(f&&f._t)&&r&&r._t?"results":"forward"}
+function KY(y){if(y==="last")return K(y,"results");if(y==="next")return K(y,"forward");if(year==="this")return K(y);return K("this",thisFace())}
+var DATES=/^(harvest|opens|closes|firstPay|start|date)$/;
+function shape(v,like,key){
+ if(typeof like==="number")return clampNum(n(v));
+ if(typeof like==="boolean")return !!v;
+ if(typeof like==="string"){v=typeof v==="string"||typeof v==="number"?String(v).slice(0,120):"";return DATES.test(key)&&!isDay(v)?"":v}
+ var o={};if(!v||typeof v!=="object"||Array.isArray(v))v={};
+ Object.keys(like).forEach(function(k){o[k]=k==="costs"?costsOf(v[k]):k in v?shape(v[k],like[k],k):clone(like[k])});return o}
+function clampNum(v){return Math.min(Math.max(v,-1e12),1e12)}
+function isDay(d){return /^(19|20)\d\d-\d\d-\d\d$/.test(d)&&!isNaN(new Date(d+"T00:00:00Z"))}
+function costsOf(c){var o={};if(c&&typeof c==="object")["Seeding","Cultivating","Harvesting"].forEach(function(k){if(k in c)o[k]=clampNum(n(c[k]))});return o}
+function fill(o){var b=clone(blank()),out={};if(!o||typeof o!=="object")o={};
+ Object.keys(b).forEach(function(k){var def=listDef(k);
+  if(!(k in o))out[k]=b[k];
+  else if(def&&def.list){var like=b[k][0]||def.make(b,region(),Y0);if(IND.multi)like=IND.make("Other",region());out[k]=(Array.isArray(o[k])?o[k]:[]).slice(0,def.max||6).map(function(x){return shape(x,like,k)});if(!out[k].length&&def.min!==0)out[k]=b[k]}
+  else if(def&&def.optional)out[k]=o[k]&&typeof o[k]==="object"?shape(o[k],def.make("",b),k):null;
+  else out[k]=shape(o[k],b[k],k)});
+ choices(IND.groups,out,b);
+ if(o._t)out._t=1;return out}
+function choices(list,st,like){list.forEach(function(x){var k=x.seg||(x.type==="select"&&x.p);
+ if(k&&k.indexOf(".")<0&&k in st&&!x.opts(st,C).some(function(o){return o[0]===String(st[k])}))st[k]=like[k];
+ if(x.fields)choices(x.fields,st,like);
+ if(x.list)(st[x.list]||[]).forEach(function(it){choices(x.parts,it,x.make?x.make(like,region(),Y0):it)});
+ else if(x.optional){if(st[x.optional])choices(x.parts,st[x.optional],x.make("",like))}
+ else if(x.parts)choices(x.parts,st,like)})}
+try{var saved=localStorage.getItem(KEY);if(saved){var o=JSON.parse(saved);
+ if(o&&o.years){year=o.year||"this";Object.keys(o.years).forEach(function(k){book[k]=fill(o.years[k])});face=year==="last"?"results":year==="next"?"forward":thisFace();s=book[K(year)]||clone(blank())}
+ else s=fill(o);
+ isExample=false}}catch(e){}
+book[K(year)]=s;
+var shared=false;
+try{var sm=location.hash.match(/^#share=([A-Za-z0-9_-]+)$/);if(sm){var j=JSON.parse(decodeURIComponent(escape(atob(sm[1].replace(/-/g,"+").replace(/_/g,"/")))));
+ if(j&&j.years&&(!j.cur||CURS[j.cur])){book={};if(j.cur)cur=j.cur;Object.keys(j.years).forEach(function(k){if(/^(last|this|next)(:results)?$/.test(k))book[k]=fill(j.years[k])});
+  face=j.face==="results"?"results":"forward";year=j.year&&book[K(j.year)]?j.year:"this";s=book[K(year)]||(book[K(year)]=clone(blank()));isExample=false;shared=true}}}catch(e){}
+function touched(){isExample=false;shared=false;s._t=1}
+var MKEY=STORE+":mode",mode="easy";try{mode=localStorage.getItem(MKEY)||"easy"}catch(e){}
+function applyMode(){$("calc").classList.toggle("easy",mode==="easy");$("easy-hint").hidden=mode!=="easy";
+ document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===mode)})}
+function save(){if(isExample||shared)return;book[K(year)]=s;try{localStorage.setItem(KEY,JSON.stringify({year:year,face:face,years:book}))}catch(e){}}
+function inYear(st,y){var c=clone(st);delete c._t;return IND.toYear?IND.toYear(c,Y0+OFF[y]):c}
+function result(st,scenario,y){return compute(st,{scenario:scenario,year:Y0+OFF[y||year],region:region()})}
+function counted(st,y){return st.countLow&&result(st,"expected",y).swings?"low":"expected"}
+function netOf(st,y){return result(st,counted(st,y),y).net}
+function grouped(v,dp){var c=CURS[cur],p=Math.abs(v).toFixed(dp).split(".");return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,c.comma?".":",")+(dp?(c.comma?",":".")+p[1]:"")}
+var money={format:function(v){return (v<0?"−":"")+CURS[cur].sym+grouped(v,0)}},cents={format:function(v){return (v<0?"−":"")+CURS[cur].sym+grouped(v,2)}};
+function day(d){return new Intl.DateTimeFormat(loc(),{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"))}
+function count(v,dp){return dp?v.toLocaleString(loc(),{maximumFractionDigits:dp}):Math.round(v).toLocaleString(loc())}
+function say(x,key){var v={};Object.keys(x.tvars||{}).forEach(function(k){v[k]=T(x.tvars[k])});Object.assign(v,x.vars||{});
+ if(x.months)Object.keys(x.months).forEach(function(k){v[k]=month(x.months[k])});
+ if(x.dates)Object.keys(x.dates).forEach(function(k){v[k]=day(x.dates[k])});
+ if(x.money)Object.keys(x.money).forEach(function(k){v[k]=money.format(x.money[k])});
+ Object.keys(v).forEach(function(k){v[k]=esc(x.lower?String(v[k]).toLowerCase():v[k])});return esc(T(x[key||"label"])).replace(/\{(\w+)\}/g,function(m,k){return k in v?v[k]:m})}
+function shown(x){return x.fmt==="count"?count(x.v,x.dp)+(x.unit?" "+esc(IND.unit?IND.unit(x.unit,C):T(x.unit)):""):x.fmt==="cents"?cents.format(x.v):x.fmt==="percent"?count(x.v,1)+"%":x.fmt==="date"?day(x.v):x.fmt==="text"?esc(T(x.v)):money.format(x.v)}
+function hasSource(k){return (s[IND.multi]||[]).some(function(x){return x.kind===k})}
+function toggleSource(k){var l=s[IND.multi]||(s[IND.multi]=[]),i=l.map(function(x){return x.kind}).indexOf(k);
+ if(i>=0)l.splice(i,1);else l.push(isExample?IND.filled(k,region()):IND.make(k,region()))}
+function itemOf(pre,st){return pre?get(st,pre.slice(0,-1)):st}
+function lab(x,st,it){return esc(typeof x==="function"?x(st,C,it):T(x))}
+function on(x,st,it){return !x.show||!!x.show(st,C,it||st)}
+function field(f,pre,st){var it=itemOf(pre,st);if(!on(f,st,it))return "";
+ var wide=f.wide?" wide":"",p=pre+f.p,id="f-"+p.replace(/\./g,"-"),v=get(st,p),adv=f.adv?" data-adv":"",L=lab(f.label,st,it);
+ if(f.type==="check")return '<label class="check"'+adv+'><input type="checkbox" id="'+id+'" data-p="'+p+'"'+(v?" checked":"")+(f.full?' data-full="1"':"")+'><span>'+L+'</span></label>';
+ if(f.type==="range")return '<div class="split"'+adv+'><label class="f" for="'+id+'">'+L+'</label><input type="range" id="'+id+'" data-p="'+p+'" min="0" max="100" step="5" value="'+esc(v)+'"><div class="ends">'+ends(f,v)+'</div></div>';
+ if(f.type==="select"||f.type==="month"){var opts=f.type==="month"?[["0",T(f.none||"None")]].concat([1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return [String(m),month(m)]})):f.opts(st,C);
+  return '<label class="f'+wide+'"'+adv+'>'+L+'<select id="'+id+'" data-p="'+p+'"'+(f.type==="month"||f.num?' data-num="1"':"")+' data-full="1">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(v||0)===o[0]||v===o[0]?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select></label>'}
+ if(f.type==="date")return '<label class="f"'+adv+'>'+L+'<input type="date" id="'+id+'" data-p="'+p+'" value="'+esc(v||"")+'"></label>';
+ if(f.type==="text")return '<label class="f'+wide+'"'+adv+'>'+L+'<input type="text" id="'+id+'" data-p="'+p+'" value="'+esc(v||"")+'" autocomplete="off"'+(f.pick?' list="pick-list"':"")+(f.placeholder?' placeholder="'+esc(T(f.placeholder))+'"':"")+'></label>';
+ return '<label class="f"'+adv+'><span>'+L+'</span><input type="number" id="'+id+'" data-p="'+p+'" data-num="1" min="'+(f.min||0)+'"'+(f.max?' max="'+f.max+'"':"")+(f.step?' step="'+f.step+'"':' step="any"')+' inputmode="'+(f.whole?"numeric":"decimal")+'" value="'+esc(v||"")+'"'+(f.placeholder!==undefined?' placeholder="'+esc(typeof f.placeholder==="function"?f.placeholder(st,C,it):f.placeholder)+'"':"")+'></label>'}
+function ends(f,v){return f.ends(v,C).map(function(x){return "<span>"+esc(x)+"</span>"}).join("")}
+function parts(list,pre,st){var it=itemOf(pre,st);return list.map(function(x){if(!on(x,st,it))return "";
+ var adv=x.adv?" data-adv":"";
+ if(x.fields){var inner=x.fields.map(function(f){return field(f,pre,st)}).join("");
+  var all=x.fields.every(function(f){return f.adv||!on(f,st,it)});return inner?'<div class="fields"'+(all&&!x.adv?" data-adv":adv)+'>'+inner+'</div>':""}
+ if(x.seg)return '<div class="seg" role="group" aria-label="'+esc(T(x.label))+'"'+adv+'>'+x.opts(st,C).map(function(o){return '<button type="button" id="seg-'+(pre+x.seg).replace(/\./g,"-")+"-"+o[0]+'" data-seg="'+pre+x.seg+'" data-v="'+o[0]+'" aria-pressed="'+(get(st,pre+x.seg)===o[0])+'">'+esc(o[1])+'</button>'}).join("")+'</div>';
+ if(x.hint)return '<p class="hint"'+adv+'>'+lab(x.hint,st,it)+'</p>';
+ if(x.optional)return optional(x,st,adv);
+ if(x.list)return listOf(x,st,adv);
+ return field(x,pre,st)}).join("")}
+function chipsOf(x,st){return '<span>'+esc(x.lead(st,C))+'</span>'+x.chips(st,C,PICKS).map(function(k){return '<button type="button" class="chip" data-opt="'+x.optional+'" data-add="'+esc(k)+'">'+esc(T(k))+'</button>'}).join("")}
+function optional(x,st,adv){var it=st[x.optional];
+ if(!it)return '<p class="hint"'+adv+'>'+T(x.off)+'</p><div class="pairs" id="'+x.optional+'-chips"'+adv+'>'+chipsOf(x,st)+'</div>';
+ return '<div class="item"'+adv+'><h3>'+esc(it.name||T(x.title))+'</h3>'+parts(x.parts,x.optional+".",st)+(x.extra?parts(x.extra,"",st):"")+
+  '<p><button type="button" class="link" id="'+x.optional+'-remove" data-drop="'+x.optional+'">'+T(x.remove)+'</button></p></div>'}
+function listOf(x,st,adv){var a=st[x.list]||[],min=x.min===undefined?1:x.min;
+ return a.map(function(it,i){return '<div class="item"'+(adv||(x.advFrom!==undefined&&i>=x.advFrom?"":""))+'>'+(a.length>1||x.heads?'<div class="item-h"><h3>'+esc(x.title(it,i,C))+'</h3>'+(a.length>min?'<button type="button" class="link" id="'+x.list+'-drop-'+i+'" data-list="'+x.list+'" data-i="'+i+'" aria-label="'+esc(T(x.remove)+": "+x.title(it,i,C))+'">'+T("Remove")+'</button>':"")+'</div>':"")+parts(x.parts,x.list+"."+i+".",st)+'</div>'}).join("")+
+  (!x.noAdd&&a.length<(x.max||6)?'<p'+(x.addAdv?" data-adv":adv)+'><button type="button" class="chip" id="'+x.list+'-add" data-grow="'+x.list+'">+ '+T(x.add)+'</button></p>':"")}
+function formHtml(){return IND.groups.filter(function(g){return on(g,s)}).map(function(g){return '<fieldset id="g-'+g.id+'"'+(g.adv?" data-adv":"")+'><legend>'+lab(g.legend,s)+'</legend>'+parts(g.parts,"",s)+'</fieldset>'}).join("")}
+function build(){var a=document.activeElement,id=a&&a.id&&$("groups").contains(a)?a.id:null,sel=null;
+ try{if(id&&a.type==="text")sel=[a.selectionStart,a.selectionEnd]}catch(e){}
+ $("groups").innerHTML=formHtml()+
+  '<datalist id="pick-list">'+ALL.map(function(x){return '<option value="'+esc(T(x.key))+'">'}).join("")+'</datalist>';
+ $("countLow").checked=!!s.countLow;
+ if(id&&$(id)){var fe=$(id);fe.focus({preventScroll:true});if(sel)try{fe.setSelectionRange(sel[0],sel[1])}catch(e){}
+  else if(fe.type==="number"){fe.type="text";fe.setSelectionRange(fe.value.length,fe.value.length);fe.type="number"}}}
+function fieldsShown(){return (formHtml().match(/data-(p|seg)="[^"]+"/g)||[]).join()}
+function listDef(name){var d=null;(function walk(l){l.forEach(function(x){if(x.list===name||x.optional===name)d=x;if(x.parts)walk(x.parts)})})(IND.groups);return d}
+function fieldDef(p){var d=null;(function walk(l,pre){l.forEach(function(x){if(x.fields)walk(x.fields,pre);else if(x.list)walk(x.parts,x.list+".#.");else if(x.optional){walk(x.parts,x.optional+".");if(x.extra)walk(x.extra,"")}else if(x.parts)walk(x.parts,pre);else if(x.p&&pre+x.p===p)d=x})})(IND.groups,"");return d}
+function chrome(){
+ $("ex-desc").textContent=EXAMPLE.desc?T("Demo: {d}.",{d:T(EXAMPLE.desc,IND.demoVars?IND.demoVars(EXAMPLE.dv,C):EXAMPLE.dv)}):"";
+ $("example-note").hidden=!isExample;$("own-note").hidden=isExample||shared;$("show-example").hidden=isExample;$("shared-note").hidden=!shared;
+ sources();
+ $("privacy").textContent=T("Your numbers stay in this browser.");
+ applyMode();
+ if(year==="next")face="forward";if(year==="last")face="results";
+ $("yr").textContent=T(year+" year");
+ var nm=nameOf(s).trim().slice(0,40),key=keyOf(nm),h=IND.headline(nm,pickOf(key),face,C);
+ if(nm&&h.word){var hp=T(h.key).split("{x}");$("h-pre").innerHTML=esc(hp[0])+'<button type="button" class="yr" id="pickword" aria-label="'+esc(T(IND.words.change))+'">'+esc(h.word)+'</button>'+esc(hp.slice(1).join(""))}
+ else $("h-pre").textContent=T(h.bare);
+ setPicks();
+ var picked=nm.toLowerCase(),isPicked=IND.multi?function(x){return hasSource(x.key)}:function(x){return named(x,picked)},chosen=PICKS.concat(MORE).filter(isPicked)[0];
+ function tile(x){return '<button type="button" id="pick-'+esc(x.key.replace(/\W+/g,"-"))+'" data-pick="'+esc(x.key)+'" aria-pressed="'+isPicked(x)+'">'+icon(x)+esc(T(x.key))+'</button>'}
+ var big=!IND.multi&&chosen&&!gridOpen,tg=$("pick-toggle");
+ chosenKey=chosen&&!IND.multi?chosen.key:null;
+ $("picks-k").innerHTML=big?'<button type="button" class="sharepick" id="pick-share"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'+esc(T(IND.words.share))+'</button>':esc(T(IND.words.pick));
+ tg.dataset.act=big?"clear":moreOpen?"fewer":"more";tg.textContent=T(big?"Clear":moreOpen?"Fewer":"More");tg.setAttribute("aria-expanded",String(!big&&moreOpen));
+ tg.hidden=!!IND.multi&&!MORE.length;
+ var qi=$("pick-q"),q=(qi.value||"").trim();$("qwrap").hidden=big||!!IND.multi;if(big)q="";
+ var yes=$("pick-yes");yes.hidden=!q;
+ if(q){var ql=fold(q),
+   best=ALL.filter(function(x){return names(x).indexOf(ql)>=0})[0]||ALL.filter(function(x){return names(x).some(function(v){return v.indexOf(ql)===0})})[0]||ALL.filter(function(x){return names(x).some(function(v){return v.indexOf(ql)>=0})})[0];
+  $("picks").innerHTML='<div class="match">'+(best?icon(best):'<span class="e" aria-hidden="true">'+IND.words.icon+'</span>')+'<b>'+esc(best?T(best.key):q)+'</b></div>';
+  yes.textContent=T("Yes");if(best){yes.dataset.pick=best.key;delete yes.dataset.name}else{yes.dataset.name=q;delete yes.dataset.pick}
+  yes.setAttribute("aria-label",T("Yes")+": "+(best?T(best.key):q));return}
+ var hadFocus=document.activeElement&&$("picks").contains(document.activeElement)?document.activeElement.id:null;
+ $("picks").innerHTML=big?'<button type="button" class="big" id="pick-change" aria-label="'+esc(T(IND.words.change))+'">'+icon(chosen)+'<b>'+esc(T(chosen.key))+'</b></button>'
+  :PICKS.map(tile).join("")+(moreOpen?MORE.map(tile).join("")+(IND.multi?"":'<button type="button" id="pick-other"><span class="e" aria-hidden="true">✏️</span>'+esc(T("Other"))+'</button>'):"");
+ if(hadFocus){var back=$(hadFocus)||$("pick-change");if(back)back.focus({preventScroll:true})}
+ document.querySelectorAll("[data-face]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.face===face);b.hidden=year==="next"&&b.dataset.face==="results"});
+ $("faceSeg").hidden=year!=="this";
+ $("yr").setAttribute("aria-label",T("{year}, {n}. Switch year",{year:T(year+" year"),n:Y0+OFF[year]}));
+ $("last-note").hidden=face!=="results"}
+function sources(){var ids=isExample&&EXAMPLE.src||[],box=$("demo-src"),all=typeof SOURCES==="undefined"?{}:SOURCES;box.hidden=!IND.cites||!isExample;if(box.hidden)return;
+ $("demo-src-list").innerHTML='<ul>'+ids.filter(function(k){return all[k]}).map(function(k){var x=all[k];return '<li>'+esc(T(x.what))+': '+esc(typeof x.v==="string"?(x.money?CURS[cur].sym:"")+x.v.replace(/^(\d+)-(\d+)$/,"$1–$2")+(x.percent?"%":""):x.money?(x.v<1?CURS[cur].sym+count(x.v,4):(x.v%1?cents:money).format(x.v)):count(x.v,2)+(x.percent?"%":""))+(x.period?" ("+esc(x.period)+")":"")+', <a href="'+esc(x.url)+'" rel="noopener">'+esc(x.source)+'</a></li>'}).join("")+'</ul>'+(IND.srcNote&&IND.srcNote(ids,C)?'<p>'+esc(IND.srcNote(ids,C))+'</p>':"")+'<p>'+esc(T(ids.length?"The rest are examples, not averages. Put in your own.":"These are examples, not averages. Put in your own."))+'</p>'}
+function yearName(k){return T(k==="this"?"This year":k==="next"?"Next year":"Last year")}
+function answer(){
+ var y=counted(s),r=result(s,y),W=IND.words,net=r.net;
+ $("net").textContent=money.format(net);$("net").classList.toggle("loss",Math.round(net)<0);
+ $("net-label").textContent=T(y==="low"?W.netLow:"Net for the year");
+ var line=function(x){return '<dt>'+say(x)+'</dt><dd'+(x.fmt&&x.v<0?' class="loss"':'')+'>'+(x.k==="out"?"−":"")+shown(x)+'</dd>'},apartRows=IND.factsAbove?[]:r.rows.filter(function(x){return x.k==="fact"});
+ $("sums").innerHTML=r.rows.filter(function(x){return IND.factsAbove||x.k!=="fact"}).map(line).join("")+
+  '<dt class="sum">'+T(W.sum||"Net for the year")+'</dt><dd class="sum'+(Math.round(net)<0?' loss':'')+'">'+money.format(net)+'</dd>'+(r.apart||[]).map(line).join("");
+ $("facts").innerHTML=apartRows.map(line).join("");$("facts").hidden=!apartRows.length;
+ var st=r.steps;$("steps").hidden=!st;$("steps-k").textContent=st?say(st):"";$("steps-list").innerHTML=st?st.rows.map(line).join(""):"";
+ each(r.each);
+ $("range-box").hidden=!r.swings;
+ if(r.swings){var longest=Math.max.apply(null,["low","expected","high"].map(function(k){return money.format(k===y?net:result(s,k).net).length}));$("range").className="range"+(longest>11?" xlong":longest>8?" long":"")}
+ if(r.swings)$("range").innerHTML=["low","expected","high"].map(function(k){var v=k===y?net:result(s,k).net;return '<div class="'+(k===y?"on":"")+'"><span>'+T(k==="low"?W.low:k==="high"?W.high:"Expected")+'</span><b class="'+(Math.round(v)<0?"loss":"")+'">'+money.format(v)+'</b></div>'}).join("");
+ var tabs=["last","this","next"].filter(function(k){var b=book[KY(k)];return k===year||(b&&b._t&&netOf(b,k)!==0)});
+ var other=book[K(year,face==="results"?"forward":"results")],cmp=year==="this"&&other&&other._t&&netOf(other)!==0;
+ $("vs").hidden=!cmp;
+ if(cmp){var ov=netOf(other),fw=face==="results"?ov:net,rs=face==="results"?net:ov,d=rs-fw;
+  $("vs").innerHTML='<dt>'+T("Forecast")+'</dt><dd>'+money.format(fw)+'</dd><dt>'+T("Past")+'</dt><dd>'+money.format(rs)+'</dd><dt class="sum">'+T(d<0?"Short of the plan":"Ahead of the plan")+'</dt><dd class="sum'+(d<0?" loss":"")+'">'+(d<0?"−":"+")+money.format(Math.abs(d))+'</dd>'}
+ $("ytabs").hidden=tabs.length<2;
+ $("ytabs").innerHTML=tabs.length<2?"":tabs.map(function(k){var v=k===year?net:netOf(book[KY(k)],k);return '<button type="button" data-year="'+k+'" aria-pressed="'+(k===year)+'" aria-label="'+esc(T("{label}, {y}, net {v}",{label:yearName(k),y:Y0+OFF[k],v:money.format(v)}))+'"><span>'+yearName(k)+'</span><b class="'+(v<0?"loss":"")+'">'+money.format(v)+'</b></button>'}).join("");
+ $("pay").innerHTML=(r.payNote&&r.gross>0?'<li class="hint">'+say(r.payNote)+'</li>':"")+(r.pay.length&&r.gross>0?r.pay.map(payLine).join(""):'<li class="hint">'+T(W.payEmpty)+'</li>');
+ months(r)}
+function payLine(x){var hint=x.d&&!x.dateOnly?day(x.d):x.monthList?x.monthList.map(function(m){return month(m)}).join(", "):x.hint?say(x,"hint"):"";
+ return '<li><span>'+say(x)+(hint?'<br><span class="hint">'+hint+'</span>':'')+'</span><span class="amt">'+(x.dateOnly?day(x.d):x.note?"":(x.out?"−":"")+cents.format(x.a))+'</span></li>'}
+function each(e){var b=$("each");b.hidden=!e||!(e.total>0);if(b.hidden){b.innerHTML="";return}
+ var tot=e.parts.reduce(function(a,p){return a+Math.max(p.v,0)},0)||1;
+ b.innerHTML='<div class="each"><div class="each-h"><p class="k">'+say(e)+'</p><b>'+money.format(e.total)+'</b></div><div class="bar" aria-hidden="true">'+e.parts.filter(function(p){return p.v>0}).map(function(p){return '<i style="width:'+(p.v/tot*100).toFixed(1)+'%"></i>'}).join("")+'</div><ul>'+e.parts.filter(function(p){return p.v>0||p.keep}).map(function(p){return '<li>'+say(p)+' '+money.format(p.v)+'</li>'}).join("")+'</ul></div>'}
+function months(r){var b=$("bymonth"),M=r.months||[];b.hidden=!(M.length&&r.gross>0);if(b.hidden){b.innerHTML="";return}
+ var top=Math.max.apply(null,M.map(function(m){return Math.abs(m.a)}))||1,yr=String(Y0+OFF[year]),own=M.filter(function(m){return m.ym.slice(0,4)===yr}),
+  hi=Math.max.apply(null,own.map(function(m){return m.a})),lo=Math.min.apply(null,own.map(function(m){return m.a})),flat=hi-lo<.01*top,
+  near=function(v){return own.filter(function(m){return Math.abs(m.a-v)<.005*top})},best=near(hi),lean=near(lo);
+ function span(l){var a=+l[0].ym.slice(5),z=+l[l.length-1].ym.slice(5);return l.length===1?month(a):z-a===l.length-1?T("{a} to {b}",{a:month(a),b:month(z)}):l.length<4?l.map(function(m){return month(+m.ym.slice(5))}).join(", "):T("{a} and {n} more",{a:month(a),n:l.length-1})}
+ b.innerHTML='<div class="months"><ol aria-label="'+esc(T("Month by month"))+'">'+M.map(function(m,i){var mm=+m.ym.slice(5),nm=month(mm),yy=m.ym.slice(0,4),nx=yy!==yr;
+   return '<li class="'+(!flat&&best.indexOf(m)>=0?"best":!flat&&lean.indexOf(m)>=0?"lean":"")+(nx&&(i===0||M[i-1].ym.slice(0,4)!==yy)?" next":"")+(m.a<0?" neg":"")+'" title="'+esc(nm+" "+yy+": "+money.format(m.a))+'" aria-label="'+esc(nm+" "+yy+": "+money.format(m.a))+'"><i style="height:'+(Math.abs(m.a)/top*68).toFixed(1)+'px"></i><span aria-hidden="true">'+esc(month(mm,"narrow"))+'</span></li>'}).join("")+'</ol>'+
+  (r.monthsNote?'<p class="hint">'+say(r.monthsNote)+'</p>':"")+
+  (flat?"":'<dl><dt>'+T(best.length>1?"Best months, {m}":"Best month, {m}",{m:span(best)})+'</dt><dd>'+money.format(hi)+'</dd><dt>'+(Math.abs(lo)<.005*top?T("Months with nothing landing")+'</dt><dd>'+lean.length:T(lean.length>1?"Leanest months, {m}":"Leanest month, {m}",{m:span(lean)})+'</dt><dd>'+money.format(lo))+'</dd></dl>')+'</div>'}
+function render(full){if(full)build();chrome();answer();save()}
+document.addEventListener("input",function(e){var t=e.target;if(t.id==="countLow"){touched();s.countLow=t.checked;render(false);return}
+ var p=t.dataset&&t.dataset.p;if(!p)return;touched();
+ var f=fieldDef(p.replace(/\.\d+\./g,".#.")),was=fieldsShown();
+ put(s,p,t.type==="checkbox"?t.checked:t.dataset.num?clampNum(n(t.value)):t.type==="range"?n(t.value):t.value);
+ if(t.type==="range"&&f)t.parentNode.querySelector(".ends").innerHTML=ends(f,n(t.value));
+ render(t.dataset.full==="1"||!!(f&&f.full)||was!==fieldsShown());
+ IND.groups.forEach(function(g){g.parts.forEach(function(x){if(x.optional&&!s[x.optional]&&$(x.optional+"-chips"))$(x.optional+"-chips").innerHTML=chipsOf(x,s)})})});
+document.addEventListener("change",function(e){var p=e.target.dataset&&e.target.dataset.p;
+ if(p===NAME&&IND.pickInto){var x=pickOf(keyOf(nameOf(s)));if(x&&IND.pickInto(s,x,region(),false))render(true)}
+ else if(p&&IND.names.indexOf(p.replace(/\.\d+\./g,".#."))>0)render(true)});
+function useDemo(key){EXAMPLE=example(key);s=clone(EXAMPLE);year="this";face="forward";book={"this":s};isExample=true}
+function useBlank(){s=clone(blank());book={};book[K(year)]=s;isExample=false}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.closest(".prefs")||b.closest("dialog"))return;var d=b.dataset;
+ if(d.seg){touched();put(s,d.seg,d.v);if(IND.onSeg)IND.onSeg(s,d.seg,d.v);render(true)}
+ else if(d.add){touched();var def=listDef(d.opt);s[d.opt]=def.make(T(d.add),s);if(def.onAdd)def.onAdd(s);render(true)}
+ else if(d.drop){touched();var df=listDef(d.drop);s[d.drop]=null;if(df.onDrop)df.onDrop(s);render(true)}
+ else if(d.grow){touched();var dg=listDef(d.grow);if(!s[d.grow])s[d.grow]=[];s[d.grow].push(dg.make(s,region(),Y0+OFF[year]));render(true);
+  var nw=$("groups").querySelector('[data-p^="'+d.grow+"."+(s[d.grow].length-1)+'."]');if(nw)nw.focus()}
+ else if(d.list){touched();s[d.list].splice(+d.i,1);render(true);var addb=$(d.list+"-add")||$("pick-q");if(addb)addb.focus()}
+ else if(d.pick&&IND.multi){var here=hasSource(d.pick);toggleSource(d.pick);if(!isExample)touched();render(true);
+  if(!here&&!isExample){var fresh=$("f-"+IND.multi+"-"+(s[IND.multi].length-1)+"-amount");if(fresh)fresh.focus({preventScroll:true})}else if($(b.id))$(b.id).focus({preventScroll:true})}
+ else if(d.pick){gridOpen=false;$("pick-q").value="";var x=pickOf(d.pick);
+  if(isExample){useDemo(x.key);render(true);return}
+  touched();put(s,NAME,T(x.key));if(IND.pickInto)IND.pickInto(s,x,region(),true);render(true)}
+ else if(b.id==="pick-toggle"){var act=d.act;
+  if(act==="clear"){touched();put(s,NAME,"");gridOpen=false;moreOpen=false;render(true)}
+  else{moreOpen=act==="more";chrome()}
+  $("pick-toggle").focus()}
+ else if(b.id==="pick-yes"&&d.name){if(isExample)useBlank();touched();put(s,NAME,d.name.charAt(0).toUpperCase()+d.name.slice(1));$("pick-q").value="";gridOpen=false;render(true)}
+ else if(b.id==="pick-share"){var u=location.href.split("#")[0]+"#"+chosenKey.toLowerCase().replace(/\s+/g,"-"),lb=b.lastChild;
+  function done(t){lb.nodeValue=T(t);setTimeout(function(){lb.nodeValue=T(IND.words.share)},2000)}
+  if(navigator.share)navigator.share({title:IND.site,text:$("h-pre").textContent+"?",url:u}).catch(function(){});
+  else (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){done("Link copied")},function(){done(u)})}
+ else if(b.id==="pick-change"){gridOpen=true;chrome();var f=$("picks").querySelector('[aria-pressed="true"]')||$("picks").querySelector("button");if(f)f.focus()}
+ else if(b.id==="pick-other"){if(isExample)useBlank();touched();put(s,NAME,"");gridOpen=false;render(true);var f2=$("f-"+NAME.replace(/\./g,"-"));if(f2){f2.scrollIntoView({behavior:"smooth",block:"center"});f2.focus();f2.select()}else $("pick-q").focus()}
+ else if(b.id==="pickword"){gridOpen=true;chrome();$("picks").scrollIntoView({behavior:"smooth",block:"nearest"});var o1=$("picks").querySelector('[aria-pressed="true"]')||$("picks").querySelector("button");if(o1)o1.focus()}
+ else if(d.mode){mode=d.mode;try{localStorage.setItem(MKEY,mode)}catch(e3){}applyMode()}
+ else if(d.face){if(d.face!==face){book[K(year)]=s;var from=s;face=d.face;s=book[K(year)]||(book[K(year)]=inYear(from,year));render(true)}}
+ else if(d.year){if(d.year!==year)goYear(d.year);var tb=document.querySelector('#ytabs [data-year="'+year+'"]');if(tb)tb.focus({preventScroll:true})}
+ else if(b.id==="yr")goYear(YEARS[(YEARS.indexOf(year)+1)%3]);
+ else if(b.id==="clear"){var kept=chosenKey;useBlank();if(IND.demoKeeps&&kept)put(s,NAME,T(kept));render(true)}
+ else if(b.id==="show-example"){var k=keyOf(nameOf(s))||chosenKey;useDemo(k);try{localStorage.removeItem(KEY)}catch(e4){}render(true)}});
+function goYear(y){book[K(year)]=s;var from=s;year=y;face=year==="last"?"results":year==="next"?"forward":thisFace();s=book[K(year)]||(book[K(year)]=inYear(from,year));render(true)}
+$("calc").addEventListener("submit",function(e){e.preventDefault()});
+function shareUrl(){book[K(year)]=s;var b=btoa(unescape(encodeURIComponent(JSON.stringify({year:year,face:face,cur:cur,years:book})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return location.href.split("#")[0]+"#share="+b}
+function showLink(u,st){st.textContent=T("Copy this link and send it:");var i=document.createElement("input");i.readOnly=true;i.className="sharelink";i.value=u;i.setAttribute("aria-label",T("Copy this link and send it:"));st.appendChild(i);i.select()}
+$("share").addEventListener("click",function(){var u=shareUrl(),st=$("share-status");st.hidden=false;st.textContent="";
+ var note=" "+T(IND.firstLines?"The numbers travel in the link itself and never reach a server, so anyone with the link can see them.":"The numbers are in the link itself. We never see them, but anyone with the link can.");
+ function copy(){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){st.textContent=T("Link copied. Send it to your partner.")+note},function(){showLink(u,st)})}
+ if(navigator.share)navigator.share({title:T(IND.words.ours),text:T(IND.words.oursOn),url:u}).then(function(){st.textContent=T("Shared.")+note},function(err){if(err&&err.name==="AbortError")st.hidden=true;else copy()});
+ else copy()});
+var STATIC=[],STATIC_ATTR=[];
+(function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(x){var q=x.parentNode;return q&&!/^(SCRIPT|STYLE|PRE|TEXTAREA)$/.test(q.nodeName)&&!q.closest(".prefs .menu,#langCode,#curSym,#privacy-t-mx,.top>b")&&x.nodeValue.trim()?1:2}}),x;
+ while(x=w.nextNode())STATIC.push([x,x.nodeValue]);
+ document.querySelectorAll("[placeholder],[aria-label]").forEach(function(el){["placeholder","aria-label"].forEach(function(a){if(el.hasAttribute(a))STATIC_ATTR.push([el,a,el.getAttribute(a)])})})})();
+function translateStatic(){STATIC.forEach(function(e){var k=e[1].trim();e[0].nodeValue=e[1].replace(k,function(){return T(k)}).replace("© 2026","© "+Math.max(Y0,2026))});
+ STATIC_ATTR.forEach(function(e){e[0].setAttribute(e[1],T(e[2]))});document.documentElement.lang=lang}
+function freshExample(){useDemo(IND.demoKeeps?chosenKey:null)}
+(function(){var pd=$("privacy-notice");function open(e){if(e)e.preventDefault();pd.showModal()}
+ $("privacy-link").addEventListener("click",open);
+ pd.querySelector(".agent-close").addEventListener("click",function(){pd.close()});
+ pd.addEventListener("click",function(e){if(e.target===pd)pd.close()});
+ if(location.hash==="#privacy")open()})();
+$("pick-q").addEventListener("input",function(e){e.stopPropagation();chrome()});
+$("pick-q").addEventListener("keydown",function(e){if(e.key==="Escape"&&this.value){e.preventDefault();this.value="";chrome();return}if(e.key!=="Enter")return;e.preventDefault();var yes=$("pick-yes");if(!yes.hidden)yes.click()});
+(function(){var hm=location.hash.match(/^#([A-Za-z0-9%_-]+)$/);if(!hm||!isExample)return;
+ var hq;try{hq=fold(decodeURIComponent(hm[1]).replace(/[-_]+/g," "))}catch(e){return}
+ var x=ALL.filter(function(p){return names(p).map(function(v){return v.replace(/[-_]+/g," ")}).indexOf(hq)>=0})[0];
+ if(!x)return;
+ if(!IND.linkBlank){useDemo(x.key);return}
+ useBlank();put(s,NAME,T(x.key));if(IND.pickInto)IND.pickInto(s,x,region(),true)})();
+$("lens-sw").addEventListener("click",function(){var on=this.getAttribute("aria-checked")!=="true",v=$("lens-video");
+ this.setAttribute("aria-checked",String(on));$("lens-phone").hidden=!on;
+ if(on){if(!v.src)v.src=IND.lens+"-lens-demo.mp4";v.play().catch(function(){});
+  $("lens-phone").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}else v.pause()});
+var ad=$("agent"),pre=$("agent-text"),ast=$("agent-status");
+function txt(el){return el?el.textContent.replace(/\s+/g," ").trim():""}
+function seen(el){return !!el&&el.offsetParent!==null}
+function isEmpty(){return !/[1-9]/.test(txt($("net")))}
+function agentLabel(){var e=isEmpty();$("ask").textContent=T(e?"Ask my agent to try it":"Ask my agent to verify");$("agent-t").textContent=T(e?"Ask your agent to try it":"Ask your agent to verify this estimate")}
+function brief(){var empty=isEmpty(),L=empty?["# "+T(IND.agent.title),T(IND.agent.help),""]:["# "+txt(document.querySelector("h1")),T(IND.agent.verify),""],leg=null;
+ document.querySelectorAll("fieldset label.f, fieldset label.check, fieldset .seg, fieldset h3").forEach(function(l){if(!seen(l))return;
+  var line,g=txt(l.closest("fieldset").querySelector("legend"));
+  if(l.nodeName==="H3"){if(l.closest(".item-h"))line="**"+txt(l)+"**";else return}
+  else if(l.classList.contains("seg")){if(!IND.agent.segs)return;var on1=l.querySelector('[aria-pressed="true"]');if(!on1)return;line="- "+l.getAttribute("aria-label")+": "+txt(on1)}
+  else{var c=l.querySelector("input,select");if(!c)return;
+   if(c.type==="checkbox"){if(!c.checked)return;line="- "+txt(l)}
+   else{if(c.value===""||(c.dataset.num&&c.value==="0"))return;var k=l.cloneNode(true);k.querySelectorAll("input,select").forEach(function(x){x.remove()});
+    line="- "+txt(k)+": "+(c.tagName==="SELECT"?c.options[c.selectedIndex].text:c.value)}}
+  if(g&&g!==leg){leg=g;L.push("### "+g)}
+  L.push(line)});
+ L.push("","## "+T("What it works out"),"- "+txt($("net-label"))+": "+txt($("net")));
+ document.querySelectorAll("#sums dt, #facts dt, #steps-list dt").forEach(function(dt){L.push("- "+txt(dt)+": "+txt(dt.nextElementSibling))});
+ if(seen($("each"))){L.push("","## "+txt($("each").querySelector(".k"))+": "+txt($("each").querySelector("b")));document.querySelectorAll("#each li").forEach(function(li){L.push("- "+txt(li))})}
+ if(seen($("range-box"))){L.push("","## "+T(IND.words.range));document.querySelectorAll("#range>div").forEach(function(x){L.push("- "+txt(x.querySelector("span"))+": "+txt(x.querySelector("b")))})}
+ if(seen($("vs"))){L.push("","## "+T("Forecast (the plan) against Past (what happened)"));document.querySelectorAll("#vs dt").forEach(function(dt){L.push("- "+txt(dt)+": "+txt(dt.nextElementSibling))})}
+ var others=document.querySelectorAll('#ytabs button[aria-pressed="false"]');if(others.length){L.push("","## "+T("Other years"));others.forEach(function(b){L.push("- "+txt(b.querySelector("span"))+": "+txt(b.querySelector("b")))})}
+ var pays=document.querySelectorAll("#pay li:not(.hint)");if(pays.length){L.push("","## "+T("When the money arrives"));pays.forEach(function(li){var a=li.children,w=a[0].querySelector(".hint");L.push("- "+txt(a[0].firstChild)+(w?" ("+txt(w)+")":"")+": "+txt(a[1]))})}
+ if(seen($("bymonth"))){L.push("","## "+T("Month by month"));document.querySelectorAll("#bymonth li").forEach(function(li){L.push("- "+li.getAttribute("aria-label"))})}
+ return L.join("\n")}
+new MutationObserver(agentLabel).observe($("net"),{childList:true,characterData:true,subtree:true});
+$("ask").addEventListener("click",function(){agentLabel();pre.textContent=brief();ast.textContent="";ad.showModal()});
+$("agent-copy").addEventListener("click",function(){var t=pre.textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ast.textContent=T("Copied. Paste it into your AI.")},function(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);ast.textContent=T("Selected. Copy it with your keyboard.")})});
+ad.querySelector(".agent-close").addEventListener("click",function(){ad.close()});
+ad.addEventListener("click",function(e){if(e.target===ad)ad.close()});
+translateStatic();
+window.__yy={state:function(){return clone(s)},set:function(v){s=fill(v);s._t=1;isExample=false;book={"this":s};year="this";face="forward";render(true)},result:function(sc){return result(s,sc||"expected")},example:example};
+render(true);agentLabel();
+if(window.self!==window.top)document.addEventListener("click",function(e){
+ var a=e.target.closest&&e.target.closest("a[href]");
+ if(!a||!/^https?:$/.test(a.protocol)||a.host===location.host||/(^|\.)yearyield\.dev$/.test(a.hostname))return;
+ a.target="_blank";a.rel="noopener"},true);
+})();
+</script>
