@@ -8,4 +8,4 @@ What a year's work will bring in, with a calculator for each way of earning.
 - It runs in the person's browser. What they type stays there unless they share it or email it to themselves. A shared link holds the numbers in it.
 - For you, the agent: the person can press "Ask my agent to verify" in the calculator and paste you their numbers and the answer. Check the arithmetic, ask about anything missing, and say what you're unsure of. There is no address you can call yet.
 - It's an estimate from the person's own numbers. It isn't financial or tax advice.
-- Free. Made by Magnitude Inc.
+- Free. Made by Magnitude Inc., as part of OpenOrigin (https://openorigin.sh).
