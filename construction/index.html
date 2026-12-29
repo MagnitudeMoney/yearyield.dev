@@ -107,6 +107,10 @@ dialog.agent>div{display:flex;flex-direction:column;gap:16px}
 .chip:hover{background:var(--rule)}
 .yr{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:.12em}
 .yr:hover{text-decoration-style:solid}
+#yr{--on:var(--accent);--off:color-mix(in srgb,var(--accent) 28%,transparent);display:inline-block;padding-bottom:.1em;text-decoration:none;white-space:nowrap;background-repeat:no-repeat;background-size:calc((100% - 12px)/3) 3px;background-position:0 100%,50% 100%,100% 100%;
+ background-image:linear-gradient(var(--a,var(--off)),var(--a,var(--off))),linear-gradient(var(--b,var(--off)),var(--b,var(--off))),linear-gradient(var(--c,var(--off)),var(--c,var(--off)))}
+#yr[data-at=last]{--a:var(--on)}#yr[data-at=this]{--b:var(--on)}#yr[data-at=next]{--c:var(--on)}
+#yr:hover{--off:color-mix(in srgb,var(--accent) 50%,transparent)}
 .link{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .item{display:flex;flex-direction:column;gap:16px}
 .item h3{font-family:var(--display);font-weight:500;font-size:22px;margin:0}
@@ -214,7 +218,7 @@ input[type=date]:focus-within{outline:2px solid var(--accent);outline-offset:2px
 <div class="picks"><div class="picks-h"><p class="k" id="picks-k">Pick what you build</p><span class="hacts"><button type="button" class="link" id="show-example" hidden>Demo</button><button type="button" class="link" id="pick-toggle"></button></span></div><div class="pickgrid" id="picks" role="group" aria-labelledby="picks-k"></div><div class="qwrap" id="qwrap" hidden><input type="text" class="pickq" id="pick-q" placeholder="Search trades" aria-label="Search trades" autocomplete="off" enterkeyhint="done"><button type="button" class="qyes" id="pick-yes" hidden>Yes</button></div></div>
 <div class="side">
 <aside class="answer" aria-live="polite">
-<div class="seg ytabs" id="ytabs" aria-label="Year" hidden></div>
+<div class="seg ytabs" id="ytabs" role="group" aria-label="Year"></div>
 <div>
 <p class="k" id="net-label">Net for the year</p>
 <p class="big" id="net">$0</p>
@@ -715,7 +719,7 @@ function chrome(){
  $("privacy").textContent=T("Your numbers stay in this browser.");
  applyMode();
  if(year==="next")face="forward";if(year==="last")face="results";
- $("yr").textContent=T(year+" year");
+ $("yr").textContent=T(year+" year");$("yr").dataset.at=year;
  var nm=nameOf(s).trim().slice(0,40),key=keyOf(nm),h=IND.headline(nm,pickOf(key),face,C);
  if(nm&&h.word){var hp=T(h.key).split("{x}");$("h-pre").innerHTML=esc(hp[0])+'<button type="button" class="yr" id="pickword" aria-label="'+esc(T(IND.words.change))+'">'+esc(h.word)+'</button>'+esc(hp.slice(1).join(""))}
  else $("h-pre").textContent=T(h.bare);
@@ -758,13 +762,13 @@ function answer(){
  $("range-box").hidden=!r.swings;
  if(r.swings){var longest=Math.max.apply(null,["low","expected","high"].map(function(k){return money.format(k===y?net:result(s,k).net).length}));$("range").className="range"+(longest>11?" xlong":longest>8?" long":"")}
  if(r.swings)$("range").innerHTML=["low","expected","high"].map(function(k){var v=k===y?net:result(s,k).net;return '<div class="'+(k===y?"on":"")+'"><span>'+T(k==="low"?W.low:k==="high"?W.high:"Expected")+'</span><b class="'+(Math.round(v)<0?"loss":"")+'">'+money.format(v)+'</b></div>'}).join("");
- var tabs=["last","this","next"].filter(function(k){var b=book[KY(k)];return k===year||(b&&b._t&&netOf(b,k)!==0)});
+ var tabs=["last","this","next"],held=function(k){var b=book[KY(k)];return k===year||!!(b&&b._t&&netOf(b,k)!==0)};
  var other=book[K(year,face==="results"?"forward":"results")],cmp=year==="this"&&other&&other._t&&netOf(other)!==0;
  $("vs").hidden=!cmp;
  if(cmp){var ov=netOf(other),fw=face==="results"?ov:net,rs=face==="results"?net:ov,d=rs-fw;
   $("vs").innerHTML='<dt>'+T("Forecast")+'</dt><dd>'+money.format(fw)+'</dd><dt>'+T("Past")+'</dt><dd>'+money.format(rs)+'</dd><dt class="sum">'+T(d<0?"Short of the plan":"Ahead of the plan")+'</dt><dd class="sum'+(d<0?" loss":"")+'">'+(d<0?"−":"+")+money.format(Math.abs(d))+'</dd>'}
- $("ytabs").hidden=tabs.length<2;
- $("ytabs").innerHTML=tabs.length<2?"":tabs.map(function(k){var v=k===year?net:netOf(book[KY(k)],k);return '<button type="button" data-year="'+k+'" aria-pressed="'+(k===year)+'" aria-label="'+esc(T("{label}, {y}, net {v}",{label:yearName(k),y:Y0+OFF[k],v:money.format(v)}))+'"><span>'+yearName(k)+'</span><b class="'+(v<0?"loss":"")+'">'+money.format(v)+'</b></button>'}).join("");
+ $("ytabs").innerHTML=tabs.map(function(k){if(!held(k))return '<button type="button" data-year="'+k+'" aria-pressed="false" aria-label="'+esc(yearName(k)+", "+(Y0+OFF[k]))+'"><span>'+yearName(k)+'</span><b aria-hidden="true">–</b></button>';
+  var v=k===year?net:netOf(book[KY(k)],k);return '<button type="button" data-year="'+k+'" data-held aria-pressed="'+(k===year)+'" aria-label="'+esc(T("{label}, {y}, net {v}",{label:yearName(k),y:Y0+OFF[k],v:money.format(v)}))+'"><span>'+yearName(k)+'</span><b class="'+(v<0?"loss":"")+'">'+money.format(v)+'</b></button>'}).join("");
  $("pay").innerHTML=(r.payNote&&r.gross>0?'<li class="hint">'+say(r.payNote)+'</li>':"")+(r.pay.length&&r.gross>0?r.pay.map(payLine).join(""):'<li class="hint">'+T(W.payEmpty)+'</li>');
  months(r)}
 function payLine(x){var hint=x.d&&!x.dateOnly?day(x.d):x.monthList?x.monthList.map(function(m){return month(m)}).join(", "):x.hint?say(x,"hint"):"";
@@ -878,7 +882,7 @@ function brief(){var empty=isEmpty(),L=empty?["# "+T(IND.agent.title),T(IND.agen
  if(seen($("each"))){L.push("","## "+txt($("each").querySelector(".k"))+": "+txt($("each").querySelector("b")));document.querySelectorAll("#each li").forEach(function(li){L.push("- "+txt(li))})}
  if(seen($("range-box"))){L.push("","## "+T(IND.words.range));document.querySelectorAll("#range>div").forEach(function(x){L.push("- "+txt(x.querySelector("span"))+": "+txt(x.querySelector("b")))})}
  if(seen($("vs"))){L.push("","## "+T("Forecast (the plan) against Past (what happened)"));document.querySelectorAll("#vs dt").forEach(function(dt){L.push("- "+txt(dt)+": "+txt(dt.nextElementSibling))})}
- var others=document.querySelectorAll('#ytabs button[aria-pressed="false"]');if(others.length){L.push("","## "+T("Other years"));others.forEach(function(b){L.push("- "+txt(b.querySelector("span"))+": "+txt(b.querySelector("b")))})}
+ var others=document.querySelectorAll('#ytabs button[data-held][aria-pressed="false"]');if(others.length){L.push("","## "+T("Other years"));others.forEach(function(b){L.push("- "+txt(b.querySelector("span"))+": "+txt(b.querySelector("b")))})}
  var pays=document.querySelectorAll("#pay li:not(.hint)");if(pays.length){L.push("","## "+T("When the money arrives"));pays.forEach(function(li){var a=li.children,w=a[0].querySelector(".hint");L.push("- "+txt(a[0].firstChild)+(w?" ("+txt(w)+")":"")+": "+txt(a[1]))})}
  if(seen($("bymonth"))){L.push("","## "+T("Month by month"));document.querySelectorAll("#bymonth li").forEach(function(li){L.push("- "+li.getAttribute("aria-label"))})}
  return L.join("\n")}
