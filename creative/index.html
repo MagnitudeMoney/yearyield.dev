@@ -58,7 +58,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,6vw,56px);lin
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
 .left{display:flex;flex-direction:column;gap:40px;min-width:0}
 .right{display:flex;flex-direction:column;gap:24px;min-width:0;align-self:stretch}
-@media (max-width:899px){.left,.right{display:contents}.head{order:1}.picks{order:2}#calc{order:3}.side{order:4}}
+@media (max-width:899px){.left,.right{display:contents}.head{order:1}.picks{order:2}#calc{order:3}.side{order:4}.right>.side{position:static}.improve{order:5}}
 @media (min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 22rem}}
 form{display:flex;flex-direction:column;gap:32px;min-width:0}
 fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:16px 0 0;display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -82,6 +82,18 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .ytabs b{font:500 13px/16px var(--body);font-variant-numeric:tabular-nums;color:var(--muted)}
 .ytabs b.loss{color:var(--loss,#a33)}
 .ytabs button[aria-pressed="true"] b{color:var(--fg)}
+.left>.improve{margin-top:16px;padding:32px;gap:24px}
+.improve h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.improve p{margin:0}
+.improve form{position:relative;display:flex;flex-direction:column;gap:16px;min-width:0;overflow:hidden;padding:2px;margin:-2px}
+.improve label.f{gap:8px}
+.improve textarea,.improve input[type=email]{font:16px/24px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px;width:100%;min-width:0;box-sizing:border-box;resize:vertical}
+.improve :is(textarea,input[type=email]):focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+.improve .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.improve-end{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.improve-end .hint{flex:1;text-wrap:pretty}
+.improve-end .ask{min-width:96px;padding-block:10px}
+@media (max-width:480px){.left>.improve{padding:24px}.improve-end{flex-direction:column;align-items:stretch}}
 .modebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 form.easy [data-adv]{display:none!important}
 .acts2{display:flex;flex-direction:column;gap:8px}
@@ -213,6 +225,15 @@ input[type=date]:focus-within{outline:2px solid var(--accent);outline-offset:2px
 </div>
 <div id="groups"></div>
 </form>
+<section class="answer improve" aria-labelledby="improve-t">
+<div><h2 id="improve-t">What would you change, add, or fix?</h2><p>Send your feedback and we'll make it next on the list.</p></div>
+<form id="improve">
+<label class="f">Feedback<textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+<label class="f" id="improve-mail">Email (optional)<input type="email" name="email" autocomplete="email"></label>
+<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="improve-end"><p class="hint" id="improve-say" role="status">We get this message and which calculator it's about, never your numbers.</p><button type="submit" class="ask">Send</button></div>
+</form>
+</section>
 </div>
 <div class="right">
 <div class="picks"><div class="picks-h"><p class="k" id="picks-k">Pick what you make</p><span class="hacts"><button type="button" class="link" id="show-example" hidden>Demo</button><button type="button" class="link" id="pick-toggle"></button></span></div><div class="pickgrid" id="picks" role="group" aria-labelledby="picks-k"></div><div class="qwrap" id="qwrap" hidden><input type="text" class="pickq" id="pick-q" placeholder="Search kinds of work" aria-label="Search kinds of work" autocomplete="off" enterkeyhint="done"><button type="button" class="qyes" id="pick-yes" hidden>Yes</button></div></div>
@@ -249,7 +270,7 @@ input[type=date]:focus-within{outline:2px solid var(--accent);outline-offset:2px
 </div>
 <dialog class="agent notice" id="privacy-notice" aria-labelledby="privacy-t"><div>
 <div class="agent-head"><h2 id="privacy-t"><span id="privacy-t-us">Privacy</span></h2><button type="button" class="agent-close" aria-label="Close">×</button></div>
-<div id="privacy-us"><p>What you type stays in this browser. We have no account to sign up for, no copy of your numbers and no way to see them.</p><p>Share with partner puts the numbers in the link itself, after the #, a part browsers never send to a server.</p><p>To show the page, your browser gets its fonts from Google. Your numbers are kept in this browser until you clear them.</p></div>
+<div id="privacy-us"><p>What you type into the calculator stays in this browser. We have no account to sign up for, no copy of your numbers and no way to see them.</p><p>Share with partner puts the numbers in the link itself, after the #, a part browsers never send to a server.</p><p>Feedback is sent to Magnitude when you press Send: what you write, which calculator it's about, and your email if you add one. We use the email only to write back about it.</p><p>To show the page, your browser gets its fonts from Google. Your numbers are kept in this browser until you clear them.</p></div>
 </div></dialog>
 <dialog class="agent" id="agent" aria-labelledby="agent-t"><div>
 <div class="agent-head"><h2 id="agent-t">Ask your agent about this estimate</h2><button type="button" class="agent-close" aria-label="Close">×</button></div>
@@ -260,7 +281,7 @@ input[type=date]:focus-within{outline:2px solid var(--accent);outline-offset:2px
 </div>
 <div class="lensbay" id="lens-phone" hidden><span class="lensphone"><video id="lens-video" muted loop playsinline preload="none" aria-hidden="true"></video><img src="creative-lens-frame.png" alt="" aria-hidden="true"></span>
 <div class="lenssay"><h2 id="lens-h">Rebalance your bank account.</h2><p id="lens-p">Magnitude Path organizes your income by order of importance, then reasons through every trade-off, so one change rebalances the rest in real time.</p><a class="ask" id="lens-go" href="https://magnitude.money/path">See Magnitude Path</a></div></div>
-<footer class="foot"><span>© 2026 · Made by <a href="https://inc.magnitude.money">Magnitude</a> · <a href="#privacy" id="privacy-link">Privacy</a></span><span class="lens"><span><span id="lens-w">Works with</span> <a href="https://magnitude.money/path">Magnitude.money/path</a></span><button type="button" class="lsw" id="lens-sw" role="switch" aria-checked="false" aria-label="Show the Magnitude app"><span></span></button></span></footer>
+<footer class="foot"><span>© 2026 · Made by <a href="https://magnitude.money">Magnitude</a> · <a href="#privacy" id="privacy-link">Privacy</a></span><span class="lens"><span><span id="lens-w">Works with</span> <a href="https://magnitude.money/path">Magnitude.money/path</a></span><button type="button" class="lsw" id="lens-sw" role="switch" aria-checked="false" aria-label="Show the Magnitude app"><span></span></button></span></footer>
 </div>
 <script>
 window.YY_I18N={};
@@ -441,7 +462,7 @@ function overtime(eighty) {
     hint("eighty", "Time and a half past 8 hours in a day or 80 in two weeks, whichever comes to more hours. It has to be agreed before the work is done.")];
 }
 function privacyNotice(more) {
-  return "<p>What you type stays in this browser. We have no account to sign up for, no copy of your numbers and no way to see them.</p><p>Share with partner puts the numbers in the link itself, after the #, a part browsers never send to a server." +  "</p><p>To show the page, your browser gets its fonts from Google. " + (more ? more + " " : "") + "Your " +  "numbers are kept in this browser until you clear them.</p>";
+  return "<p>What you type" + " into the calculator" + " stays in this browser. We have no account to sign up for, no copy of your numbers and no way to see them.</p><p>Share with partner puts the numbers in the link itself, after the #, a part browsers never send to a server." +  "</p>" + "<p>Feedback is sent to Magnitude when you press Send: what you write, which calculator it's about, and your email if you add one. We use the email only to write back about it.</p>" + "<p>To show the page, your browser gets its fonts from Google. " + (more ? more + " " : "") + "Your " +  "numbers are kept in this browser until you clear them.</p>";
 }
 return {nice,ex,num,cash,whole,percent,ADV,adv,swing,stretch,picksOf,headline,segment,choose,EVERY,OVERTIME,overtime,privacyNotice};
 })();
@@ -832,6 +853,15 @@ var STATIC=[],STATIC_ATTR=[];
 function translateStatic(){STATIC.forEach(function(e){var k=e[1].trim();e[0].nodeValue=e[1].replace(k,function(){return T(k)}).replace("© 2026","© "+Math.max(Y0,2026))});
  STATIC_ATTR.forEach(function(e){e[0].setAttribute(e[1],T(e[2]))});document.documentElement.lang=lang}
 function freshExample(){useDemo(IND.demoKeeps?chosenKey:null)}
+$("improve").addEventListener("submit",function(e){e.preventDefault();var fm=this,say=$("improve-say"),go=fm.querySelector("button"),msg=fm.elements.message.value.trim();
+ if(!msg){fm.elements.message.focus();return}
+ function post(path,body){return fetch("https://www.magnitude.money/api/forms/calculator-feedback/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+ var id;go.disabled=true;say.textContent=T("Sending…");
+ post("respond",{email:fm.elements.email.value.trim()||undefined,website:fm.elements.website.value}).then(function(r){id=r.response_id;
+  return post("answer",{response_id:id,question_id:"c1c04e17-daa1-4008-8b51-f6163b83e9ed",answer_value:IND.brand})}).then(function(){
+  return post("answer",{response_id:id,question_id:"c97b0ded-0fdb-4dff-ac99-a4a57225c7fa",answer_value:msg,is_final:true})}).then(function(){
+  fm.reset();say.textContent=T("Thank you. It's on the list.")},function(x){
+  say.textContent=T(x===429?"That's a lot of messages. Try again in a minute.":"That didn't go through. Please try again.")}).then(function(){go.disabled=false})});
 (function(){var pd=$("privacy-notice");function open(e){if(e)e.preventDefault();pd.showModal()}
  $("privacy-link").addEventListener("click",open);
  pd.querySelector(".agent-close").addEventListener("click",function(){pd.close()});
