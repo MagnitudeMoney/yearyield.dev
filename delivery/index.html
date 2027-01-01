@@ -888,15 +888,17 @@ var STATIC=[],STATIC_ATTR=[];
 function translateStatic(){STATIC.forEach(function(e){var k=e[1].trim();e[0].nodeValue=e[1].replace(k,function(){return T(k)}).replace("© 2026","© "+Math.max(Y0,2026))});
  STATIC_ATTR.forEach(function(e){e[0].setAttribute(e[1],T(e[2]))});document.documentElement.lang=lang}
 function freshExample(){useDemo(IND.demoKeeps?chosenKey:null)}
+var improveId=null;
 $("improve").addEventListener("submit",function(e){e.preventDefault();var fm=this,say=$("improve-say"),go=fm.querySelector("button"),msg=fm.elements.message.value.trim();
  if(!msg){fm.elements.message.focus();return}
  function post(path,body){return fetch("https://www.magnitude.money/api/forms/calculator-feedback/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
- var id;go.disabled=true;say.textContent=T("Sending…");
- post("respond",{email:fm.elements.email.value.trim()||undefined,website:fm.elements.website.value}).then(function(r){id=r.response_id;
-  return post("answer",{response_id:id,question_id:"c1c04e17-daa1-4008-8b51-f6163b83e9ed",answer_value:IND.brand})}).then(function(){
-  return post("answer",{response_id:id,question_id:"c97b0ded-0fdb-4dff-ac99-a4a57225c7fa",answer_value:msg,is_final:true})}).then(function(){
-  fm.reset();say.textContent=T("Thank you. It's on the list.")},function(x){
-  say.textContent=T(x===429?"That's a lot of messages. Try again in a minute.":"That didn't go through. Please try again.")}).then(function(){go.disabled=false})});
+ go.disabled=true;say.textContent=T("Sending…");
+ var mail=fm.elements.email.value.trim();
+ (improveId&&improveId.mail===mail?Promise.resolve({response_id:improveId.id}):post("respond",{email:mail||undefined,website:fm.elements.website.value})).then(function(r){improveId={id:r.response_id,mail:mail};
+  return post("answer",{response_id:improveId.id,question_id:"c1c04e17-daa1-4008-8b51-f6163b83e9ed",answer_value:IND.brand})}).then(function(){
+  return post("answer",{response_id:improveId.id,question_id:"c97b0ded-0fdb-4dff-ac99-a4a57225c7fa",answer_value:msg,is_final:true})}).then(function(){
+  improveId=null;fm.reset();say.textContent=T("Thank you. It's on the list.")},function(x){
+  if(x===400)improveId=null;say.textContent=T(x===429?"That's a lot of messages. Try again in a minute.":"That didn't go through. Please try again.")}).then(function(){go.disabled=false})});
 (function(){var pd=$("privacy-notice");function open(e){if(e)e.preventDefault();pd.showModal()}
  $("privacy-link").addEventListener("click",open);
  pd.querySelector(".agent-close").addEventListener("click",function(){pd.close()});
